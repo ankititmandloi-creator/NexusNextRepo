@@ -1,0 +1,116 @@
+// ============================================================================
+// INITIAL DATA
+// ============================================================================
+
+export const initialPushNotifications = [
+  {
+    id: 1,
+    type: 'All',
+    pageType: '1',
+    title: 'Test1',
+    description: 'sdvsvs',
+    image: '',
+    dateTime: '2023-07-13 22:44:25',
+    url: '',
+    userType: 'Customer',
+    customerType: 'Mechanic',
+    status: 'Delivered',
+  },
+  {
+    id: 2,
+    type: 'All',
+    pageType: '1',
+    title: 'test',
+    description: 'test1',
+    image: '',
+    dateTime: '2023-07-14 16:12:43',
+    url: '',
+    userType: 'Customer',
+    customerType: 'Mechanic',
+    status: 'Send Instant',
+  },
+  {
+    id: 3,
+    type: 'All',
+    pageType: '1',
+    title: 'test',
+    description: 'test1',
+    image: '',
+    dateTime: '2023-07-14 16:12:43',
+    url: '',
+    userType: 'Customer',
+    customerType: 'Mechanic',
+    status: 'Delivered',
+  },
+]
+
+export const userTypeOptions = ['Customer', 'Employee']
+export const notificationModeOptions = ['Send Instant', 'Send Later']
+export const backlinkAppPageOptions = ['Home', 'Scan', 'Rewards', 'Profile', 'Redemption', 'Catalogue']
+export const notificationFilterOptions = [
+  'All Active User',
+  'All Not Active User',
+  'All General KYC Received',
+  'All General KYC Not Received',
+  'All',
+]
+export const customerTypeOptions = ['Retailer', 'Distributor', 'Mechanic', 'Plant', 'Prospect Distributor', 'Fleet owner']
+export const zoneOptions = ['North', 'East', 'West', 'South', 'Madhya Pradesh']
+export const regionOptions = [
+  'Indore',
+  'Agar Malwa',
+  'Panna',
+  'Alirajpur',
+  'Ratlam-1',
+  'Satna',
+  'Chhindwara',
+  'Morena',
+  'Betul',
+  'Barwani',
+  'Anuppur',
+  'Guna',
+  'Ashok Nagar',
+  'Sehore',
+  'Bhind',
+  'Hoshangabad',
+  'Chhatarpur',
+  'Shivpuri',
+  'Raisen',
+  'Ujjain',
+  'Dhar',
+  'Katni',
+  'Dewas',
+  'Balaghat',
+  'Tikamgarh',
+  'Sagar',
+  'Umriya',
+  'Seoni',
+  'Sheopur',
+  'Khargone',
+  'Damoh',
+  'Shahdol',
+  'Bhopal',
+  'Datia',
+  'Mandsaur-1',
+  'Gwalior',
+  'Rajgarh',
+  'Mandla',
+  'Burhanpur',
+  'Singrauli',
+  'Sidhi',
+  'Harda',
+  'Dindori',
+  'Narsimhapur',
+  'Vidisha',
+  'Shajapur',
+  'Rewa',
+  'Khandwa',
+  'Jabalpur',
+  'Neemuch',
+  'Jhabua',
+  'Mandsaur-2',
+  'Ratlam-2',
+]
+export const statusOptions = ['Send Instant', 'Send Later', 'Delivered', 'Failed']
+
+export const ITEMS_PER_PAGE = 10
