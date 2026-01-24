@@ -177,21 +177,21 @@ export default function CreditNotePage() {
             {/* Table Header - Sticky */}
             <div className="sticky top-0 z-10 border-b border-zinc-950/10 dark:border-white/10 h-11 flex items-center bg-white dark:bg-zinc-900">
               <div className="w-[7%] pl-6 text-sm font-medium text-zinc-500 dark:text-zinc-400">ID</div>
-              <div className="w-[10%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Doc No.</div>
-              <div className="w-[10%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Type</div>
-              <div className="w-[7%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Cust ID</div>
-              <div className="w-[11%] text-sm font-medium text-zinc-500 dark:text-zinc-400">
+              <div className="w-[10%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Doc No.</div>
+              <div className="w-[10%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Type</div>
+              <div className="w-[7%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Cust ID</div>
+              <div className="w-[11%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">
                 Owner First Name
               </div>
-              <div className="w-[11%] text-sm font-medium text-zinc-500 dark:text-zinc-400">
+              <div className="w-[11%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">
                 Owner Last Name
               </div>
-              <div className="w-[11%] text-sm font-medium text-zinc-500 dark:text-zinc-400">
+              <div className="w-[11%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">
                 Customer Mobile
               </div>
-              <div className="w-[16%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Firm Name</div>
+              <div className="w-[16%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Firm Name</div>
               <div className="w-[7%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Points</div>
-              <div className="w-[10%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Narration</div>
+              <div className="w-[10%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Narration</div>
             </div>
 
             {/* Table Body */}
@@ -204,9 +204,8 @@ export default function CreditNotePage() {
                 currentCreditNotes.map((creditNote, index) => (
                   <div
                     key={creditNote.id}
-                    className={`flex items-center py-[1.1rem] border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${
-                      index === currentCreditNotes.length - 1 ? 'border-b-0' : ''
-                    }`}
+                    className={`flex items-center py-[1.1rem] border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${index === currentCreditNotes.length - 1 ? 'border-b-0' : ''
+                      }`}
                   >
                     <div className="w-[7%] pl-6 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums">
                       {creditNote.id}

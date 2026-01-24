@@ -6,11 +6,11 @@ import Actions from '../common/components/Actions.jsx'
 import Header from '../common/components/Header.jsx'
 import CommonPagination from '../common/components/Pagination.jsx'
 import CommonTable from '../common/components/Table.jsx'
-import { 
-  ViewAlert, 
-  EditAlert, 
-  DeleteAlert, 
-  AddAlert 
+import {
+  ViewAlert,
+  EditAlert,
+  DeleteAlert,
+  AddAlert
 } from '../common/components/Alert.jsx'
 
 // ============================================================================
@@ -114,10 +114,10 @@ export default function AreaMasterPage() {
     const newId = areas.length > 0 ? Math.max(...areas.map(a => a.id)) + 1 : 1
     const cityName = cities.find(c => c.id == form.cityId)?.name
 
-    setAreas(prev => [...prev, { 
+    setAreas(prev => [...prev, {
       id: newId,
       cityId: Number(form.cityId),
-      cityName, 
+      cityName,
       areaName: form.areaName,
       areaCode: form.areaCode,
     }])
@@ -126,17 +126,17 @@ export default function AreaMasterPage() {
 
   const handleSaveEdit = (form) => {
     const cityName = cities.find(c => c.id == form.cityId)?.name
-    
+
     setAreas(prev =>
       prev.map(area =>
         area.id === selectedArea.id
-          ? { 
-              ...area, 
-              cityId: Number(form.cityId),
-              cityName,
-              areaName: form.areaName,
-              areaCode: form.areaCode,
-            }
+          ? {
+            ...area,
+            cityId: Number(form.cityId),
+            cityName,
+            areaName: form.areaName,
+            areaCode: form.areaCode,
+          }
           : area
       )
     )
@@ -184,9 +184,9 @@ export default function AreaMasterPage() {
         stickyColumns={true}
         columns={[
           { key: 'id', label: 'ID', width: '80px' },
-          { key: 'areaName', label: 'Area Name', width: '220px' },
-          { key: 'areaCode', label: 'Area Code', width: '180px' },
-          { key: 'cityName', label: 'City', width: '180px' },
+          { key: 'areaName', label: 'Area Name', width: '220px', flexible: true, align: 'left' },
+          { key: 'areaCode', label: 'Area Code', width: '180px', flexible: true, align: 'left' },
+          { key: 'cityName', label: 'City', width: '180px', flexible: true, align: 'left' },
         ]}
         renderActions={(row) => (
           <Actions

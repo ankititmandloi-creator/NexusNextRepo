@@ -56,7 +56,7 @@ export default function TicketPage() {
     const newId = tickets.length > 0 ? Math.max(...tickets.map(t => t.id)) + 1 : 1
     const ticketId = `TKT-${String(newId).padStart(3, '0')}`
     const today = new Date().toISOString().split('T')[0]
-    
+
     const newTicket = {
       id: newId,
       ticketId,
@@ -102,13 +102,13 @@ export default function TicketPage() {
       <div className="flex flex-1 flex-col rounded-lg border border-zinc-950/10 dark:border-white/10 overflow-hidden min-h-0">
         {/* Table Header */}
         <div className="shrink-0 border-b border-zinc-950/10 dark:border-white/10 h-11 flex items-center bg-white dark:bg-zinc-900">
-          <div className="w-[10%] pl-6 text-sm font-medium text-zinc-500 dark:text-zinc-400">Ticket ID</div>
-          <div className="w-[25%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Subject</div>
-          <div className="w-[12%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Status</div>
-          <div className="w-[18%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Tag</div>
-          <div className="w-[15%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Assigned To</div>
-          <div className="w-[10%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Created Date</div>
-          <div className="w-[10%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Actions</div>
+          <div className="w-[150px] pl-6 text-sm font-medium text-zinc-500 dark:text-zinc-400">Ticket ID</div>
+          <div className="flex-1 text-sm font-medium text-zinc-500 dark:text-zinc-400">Subject</div>
+          <div className="w-[120px] text-sm font-medium text-zinc-500 dark:text-zinc-400">Status</div>
+          <div className="w-[180px] text-sm font-medium text-zinc-500 dark:text-zinc-400">Tag</div>
+          <div className="w-[180px] text-sm font-medium text-zinc-500 dark:text-zinc-400">Assigned To</div>
+          <div className="w-[120px] text-sm font-medium text-zinc-500 dark:text-zinc-400">Created Date</div>
+          <div className="w-[160px] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Actions</div>
         </div>
 
         {/* Scrollable Table Body */}
@@ -129,32 +129,30 @@ export default function TicketPage() {
             currentTickets.map((ticket, index) => (
               <div
                 key={ticket.id}
-                className={`flex items-center py-[1.1rem] border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${
-                  index === currentTickets.length - 1 ? 'border-b-0' : ''
-                }`}
+                className={`flex items-center py-[1.1rem] border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${index === currentTickets.length - 1 ? 'border-b-0' : ''
+                  }`}
               >
-                <div className="w-[10%] pl-6 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums font-medium">
+                <div className="w-[150px] pl-6 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums font-medium">
                   {ticket.ticketId}
                 </div>
-                <div className="w-[25%] text-sm font-medium text-zinc-950 dark:text-white truncate pr-4">
+                <div className="flex-1 text-sm font-medium text-zinc-950 dark:text-white truncate pr-4">
                   {ticket.subject}
                 </div>
-                <div className="w-[12%] text-sm">
-                  <span className={`inline-flex items-center px-2 py-1 rounded text-xs font-medium ${
-                    ticket.status === 'Open' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
+                <div className="w-[120px] text-sm">
+                  <span className={`inline-flex items-center px-2 py-1 rounded text-xs font-medium ${ticket.status === 'Open' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
                     ticket.status === 'In progress' ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400' :
-                    'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-400'
-                  }`}>
+                      'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-400'
+                    }`}>
                     {ticket.status}
                   </span>
                 </div>
-                <div className="w-[18%] text-sm text-zinc-600 dark:text-zinc-300 truncate pr-4">
+                <div className="w-[180px] text-sm text-zinc-600 dark:text-zinc-300 truncate pr-4">
                   {ticket.tag}
                 </div>
-                <div className="w-[15%] text-sm text-zinc-600 dark:text-zinc-300 truncate pr-4">
+                <div className="w-[180px] text-sm text-zinc-600 dark:text-zinc-300 truncate pr-4">
                   {ticket.assignedTo}
                 </div>
-                <div className="w-[10%] text-sm text-zinc-500 dark:text-zinc-400 tabular-nums">
+                <div className="w-[120px] text-sm text-zinc-500 dark:text-zinc-400 tabular-nums">
                   {ticket.createdDate}
                 </div>
                 <div className="w-[160px] px-4 flex items-center justify-center">

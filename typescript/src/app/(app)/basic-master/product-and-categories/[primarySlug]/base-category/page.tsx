@@ -98,13 +98,13 @@ export default function BaseCategoryPage({ params }: PageProps) {
       prev.map((base) =>
         base.id === selectedBase.id
           ? {
-              ...base,
-              name: form.baseCategoryName || base.name,
-              slug: slugifyLabel(form.baseCategoryName || base.name),
-              code: form.code || base.code,
-              assortment: form.assortment || base.assortment,
-              description: form.description || base.description,
-            }
+            ...base,
+            name: form.baseCategoryName || base.name,
+            slug: slugifyLabel(form.baseCategoryName || base.name),
+            code: form.code || base.code,
+            assortment: form.assortment || base.assortment,
+            description: form.description || base.description,
+          }
           : base
       )
     )
@@ -179,9 +179,9 @@ export default function BaseCategoryPage({ params }: PageProps) {
         stickyColumns={true}
         columns={[
           { key: 'id', label: 'ID', width: '100px' },
-          { key: 'baseCategoryName', label: 'Base Category', width: '200px' },
-          { key: 'code', label: 'Code', width: '140px' },
-          { key: 'assortment', label: 'Assortment', width: '180px' },
+          { key: 'baseCategoryName', label: 'Base Category', width: '220px', align: 'left' },
+          { key: 'code', label: 'Code', width: '140px', align: 'left' },
+          { key: 'assortment', label: 'Assortment', width: '250px', align: 'left' },
           { key: 'productCount', label: 'Products', width: '120px' },
           { key: 'navigator', label: 'Navigate', width: '120px' },
         ]}

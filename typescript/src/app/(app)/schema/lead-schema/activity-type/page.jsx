@@ -116,10 +116,10 @@ export default function ActivityTypePage() {
       prev.map((activity) =>
         activity.id === selectedActivity?.id
           ? {
-              ...activity,
-              activityType: formData.activityType,
-              status: formData.status,
-            }
+            ...activity,
+            activityType: formData.activityType,
+            status: formData.status,
+          }
           : activity
       )
     )
@@ -167,10 +167,10 @@ export default function ActivityTypePage() {
       <div className="flex flex-1 flex-col rounded-lg border border-zinc-950/10 dark:border-white/10 overflow-hidden min-h-0">
         {/* Table Header - Fixed */}
         <div className="shrink-0 border-b border-zinc-950/10 dark:border-white/10 h-11 flex items-center bg-white dark:bg-zinc-900">
-          <div className="w-[15%] pl-6 text-sm font-medium text-zinc-500 dark:text-zinc-400">ID</div>
-          <div className="w-[50%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Activity Type</div>
-          <div className="w-[15%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Status</div>
-          <div className="w-[20%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">
+          <div className="w-[10%] pl-6 text-sm font-medium text-zinc-500 dark:text-zinc-400">ID</div>
+          <div className="w-[30%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Activity Type</div>
+          <div className="w-[30%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Status</div>
+          <div className="w-[30%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">
             Actions
           </div>
         </div>
@@ -193,28 +193,26 @@ export default function ActivityTypePage() {
             currentActivityTypes.map((activity, index) => (
               <div
                 key={activity.id}
-                className={`flex items-center py-[1.1rem] border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${
-                  index === currentActivityTypes.length - 1 ? 'border-b-0' : ''
-                }`}
+                className={`flex items-center py-[1.1rem] border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${index === currentActivityTypes.length - 1 ? 'border-b-0' : ''
+                  }`}
               >
-                <div className="w-[15%] pl-6 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums">
+                <div className="w-[10%] pl-6 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums">
                   {activity.id}
                 </div>
-                <div className="w-[50%] text-sm font-medium text-zinc-950 dark:text-white">
+                <div className="w-[30%] text-sm font-medium text-zinc-950 dark:text-white">
                   {activity.activityType}
                 </div>
-                <div className="w-[15%] text-sm">
+                <div className="w-[30%] text-sm text-center">
                   <span
-                    className={`inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ${
-                      activity.status === 'Active'
-                        ? 'bg-green-50 text-green-700 dark:bg-green-500/10 dark:text-green-400'
-                        : 'bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400'
-                    }`}
+                    className={`inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ${activity.status === 'Active'
+                      ? 'bg-green-50 text-green-700 dark:bg-green-500/10 dark:text-green-400'
+                      : 'bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-400'
+                      }`}
                   >
                     {activity.status}
                   </span>
                 </div>
-                <div className="w-[160px] px-4 flex items-center justify-center">
+                <div className="w-[30%] px-4 flex items-center justify-center">
                   <Actions
                     onView={() => handleView(activity)}
                     onEdit={() => handleEdit(activity)}

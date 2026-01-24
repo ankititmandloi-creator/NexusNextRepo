@@ -114,15 +114,15 @@ export default function VoucherInventoryPage() {
         prev.map((item) =>
           item.id === selectedItem.id
             ? {
-                ...item,
-                product,
-                code,
-                purchaseDate,
-                expiryDate,
-                status,
-                referenceNumber: referenceNumber || undefined,
-                uploadedBy: uploadedBy || undefined,
-              }
+              ...item,
+              product,
+              code,
+              purchaseDate,
+              expiryDate,
+              status,
+              referenceNumber: referenceNumber || undefined,
+              uploadedBy: uploadedBy || undefined,
+            }
             : item
         )
       )
@@ -183,8 +183,8 @@ export default function VoucherInventoryPage() {
         stickyColumns={true}
         columns={[
           { key: 'id', label: 'ID', width: '100px' },
-          { key: 'product', label: 'Product', width: '280px' },
-          { key: 'code', label: 'Code', width: '150px' },
+          { key: 'product', label: 'Product', width: '280px', flexible: true, align: 'left' },
+          { key: 'code', label: 'Code', width: '150px', align: 'left' },
           { key: 'purchaseDate', label: 'Purchase Date', width: '150px' },
           { key: 'expiryDate', label: 'Expiry Date', width: '150px' },
           { key: 'status', label: 'Status', width: '120px' },

@@ -91,7 +91,7 @@ export default function RolesPage() {
           <div style={{ minWidth: '600px' }}>
             {/* Sticky Table Header */}
             <div className="shrink-0 border-b border-zinc-950/10 dark:border-white/10 h-11 flex items-center bg-white dark:bg-zinc-900 sticky top-0 z-10">
-              <div className="w-[100px] pl-6 text-sm font-medium text-zinc-500 dark:text-zinc-400">ID</div>
+              <div className="w-[150px] pl-6 text-sm font-medium text-zinc-500 dark:text-zinc-400">ID</div>
               <div className="flex-1 text-sm font-medium text-zinc-500 dark:text-zinc-400">Title</div>
               <div className="w-[160px] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Actions</div>
             </div>
@@ -105,11 +105,10 @@ export default function RolesPage() {
               currentRoles.map((role, index) => (
                 <div
                   key={role.id}
-                  className={`flex items-center py-[1.1rem] border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${
-                    index === currentRoles.length - 1 ? 'border-b-0' : ''
-                  }`}
+                  className={`flex items-center py-[1.1rem] border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${index === currentRoles.length - 1 ? 'border-b-0' : ''
+                    }`}
                 >
-                  <div className="w-[100px] pl-6 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums">
+                  <div className="w-[150px] pl-6 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums">
                     {role.id}
                   </div>
                   <div className="flex-1 text-sm font-medium text-zinc-950 dark:text-white">{role.title}</div>

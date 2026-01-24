@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { Button } from '@/components/button'
 import Header from '@/app/(app)/basic-master/address-master/common/components/Header.jsx'
@@ -15,7 +15,9 @@ import { createBaseCategory, updateBaseCategory, deleteBaseCategory } from './se
 
 const ITEMS_PER_PAGE = 10
 
-export default function RewardBaseCategoryPage() {
+export const dynamic = 'force-dynamic'
+
+function RewardBaseCategoryContent() {
   const searchParams = useSearchParams()
   const primarySlug = searchParams.get('primary')
 
@@ -34,7 +36,7 @@ export default function RewardBaseCategoryPage() {
   const [activeModal, setActiveModal] = useState(null)
   const [selectedBase, setSelectedBase] = useState(null)
   const [currentPage, setCurrentPage] = useState(1)
-  
+
   // Form states
   const [primaryCategory, setPrimaryCategory] = useState('')
   const [baseCategoryName, setBaseCategoryName] = useState('')
@@ -97,7 +99,7 @@ export default function RewardBaseCategoryPage() {
     if (!primary) return
 
     setIsSubmitting(true)
-    
+
     try {
       const newBase = await createBaseCategory({
         name: trimmedName,
@@ -121,7 +123,7 @@ export default function RewardBaseCategoryPage() {
     const primary = rewardHierarchy.find((p) => p.id === primaryCategory)
 
     setIsSubmitting(true)
-    
+
     try {
       await updateBaseCategory(selectedBase.id, {
         name: baseCategoryName,
@@ -135,13 +137,13 @@ export default function RewardBaseCategoryPage() {
         prev.map((base) =>
           base.id === selectedBase.id
             ? {
-                ...base,
-                name: baseCategoryName,
-                slug: slugifyLabel(baseCategoryName),
-                primaryCategoryId: primary?.id || base.primaryCategoryId,
-                primaryCategoryName: primary?.name || base.primaryCategoryName,
-                image: baseCategoryImage || base.image,
-              }
+              ...base,
+              name: baseCategoryName,
+              slug: slugifyLabel(baseCategoryName),
+              primaryCategoryId: primary?.id || base.primaryCategoryId,
+              primaryCategoryName: primary?.name || base.primaryCategoryName,
+              image: baseCategoryImage || base.image,
+            }
             : base
         )
       )
@@ -154,9 +156,9 @@ export default function RewardBaseCategoryPage() {
 
   const handleDelete = async () => {
     if (!selectedBase) return
-    
+
     setIsSubmitting(true)
-    
+
     try {
       await deleteBaseCategory(selectedBase.id)
       setBaseCategories((prev) => prev.filter((base) => base.id !== selectedBase.id))
@@ -218,12 +220,12 @@ export default function RewardBaseCategoryPage() {
         minWidth="1300px"
         stickyColumns={true}
         columns={[
-          { key: 'id', label: 'ID', width: '120px' },
-          { key: 'primaryCategory', label: 'Primary Category', width: '200px' },
-          { key: 'baseCategoryName', label: 'Base Category Name', width: '200px' },
-          { key: 'image', label: 'Base Category Image', width: '180px' },
-          { key: 'productsCount', label: 'Products', width: '150px' },
-          { key: 'navigator', label: 'Navigate', width: '130px' },
+          { key: 'id', label: 'ID', width: '100px' },
+          { key: 'primaryCategory', label: 'Primary Category', width: '200px', align: 'left' },
+          { key: 'baseCategoryName', label: 'Base Category Name', width: '250px', align: 'left' },
+          { key: 'image', label: 'Base Category Image', width: '200px', align: 'left' },
+          { key: 'productsCount', label: 'Products', width: '150px', align: 'left' },
+          { key: 'navigator', label: 'Navigate', width: '150px' },
         ]}
         renderActions={(row) => (
           <Actions
@@ -266,5 +268,13 @@ export default function RewardBaseCategoryPage() {
         isSubmitting={isSubmitting}
       />
     </div>
+  )
+}
+
+export default function RewardBaseCategoryPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <RewardBaseCategoryContent />
+    </Suspense>
   )
 }

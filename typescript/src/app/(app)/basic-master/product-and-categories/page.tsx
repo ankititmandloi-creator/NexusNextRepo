@@ -80,12 +80,12 @@ export default function ProductAndCategoriesPage() {
       prev.map((category) =>
         category.id === selectedCategory.id
           ? {
-              ...category,
-              name: form.categoryName || category.name,
-              slug: slugifyLabel(form.categoryName || category.name),
-              segment: form.segment || category.segment,
-              description: form.description || category.description,
-            }
+            ...category,
+            name: form.categoryName || category.name,
+            slug: slugifyLabel(form.categoryName || category.name),
+            segment: form.segment || category.segment,
+            description: form.description || category.description,
+          }
           : category
       )
     )
@@ -144,10 +144,10 @@ export default function ProductAndCategoriesPage() {
         stickyColumns={true}
         columns={[
           { key: 'id', label: 'ID', width: '100px' },
-          { key: 'categoryName', label: 'Primary Category', width: '200px' },
-          { key: 'segment', label: 'Segment', width: '160px' },
-          { key: 'description', label: 'Description', width: '280px' },
-          { key: 'baseOverview', label: 'Base Categories', width: '150px' },
+          { key: 'categoryName', label: 'Primary Category', width: '250px', align: 'left' },
+          { key: 'segment', label: 'Segment', width: '200px', align: 'left' },
+          { key: 'description', label: 'Description', width: '350px', align: 'left' },
+          { key: 'baseOverview', label: 'Base Categories', width: '200px' },
           { key: 'navigator', label: 'Navigate', width: '120px' },
         ]}
         renderActions={(row: any) => (

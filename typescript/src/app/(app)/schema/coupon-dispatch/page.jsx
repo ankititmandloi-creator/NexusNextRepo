@@ -103,11 +103,11 @@ export default function CouponDispatchPage() {
       prev.map((dispatch) =>
         dispatch.id === selectedDispatch.id
           ? {
-              ...dispatch,
-              invoiceNumber: editForm.invoiceNumber || dispatch.invoiceNumber,
-              dispatchTo: editForm.dispatchTo || dispatch.dispatchTo,
-              shipmentRemark: editForm.shipmentRemark || dispatch.shipmentRemark,
-            }
+            ...dispatch,
+            invoiceNumber: editForm.invoiceNumber || dispatch.invoiceNumber,
+            dispatchTo: editForm.dispatchTo || dispatch.dispatchTo,
+            shipmentRemark: editForm.shipmentRemark || dispatch.shipmentRemark,
+          }
           : dispatch
       )
     )
@@ -154,11 +154,11 @@ export default function CouponDispatchPage() {
         actionColumnWidth="150px"
         columns={[
           { key: 'id', label: 'ID', width: '120px' },
-          { key: 'invoiceNumber', label: 'Invoice Number', width: '180px' },
+          { key: 'invoiceNumber', label: 'Invoice Number', width: '180px', flexible: true, align: 'left' },
           { key: 'invoiceDate', label: 'Invoice Date', width: '140px' },
-          { key: 'dispatchTo', label: 'Dispatch To', width: '200px' },
-          { key: 'shipmentNumber', label: 'Shipment Number', width: '180px' },
-          { key: 'shipmentRemark', label: 'Shipment Remark', width: '200px' },
+          { key: 'dispatchTo', label: 'Dispatch To', width: '200px', flexible: true, align: 'left' },
+          { key: 'shipmentNumber', label: 'Shipment Number', width: '180px', flexible: true, align: 'left' },
+          { key: 'shipmentRemark', label: 'Shipment Remark', width: '200px', flexible: true, align: 'left' },
           { key: 'shipmentDate', label: 'Shipment Date', width: '140px' },
           { key: 'status', label: 'Status', width: '120px' },
         ]}

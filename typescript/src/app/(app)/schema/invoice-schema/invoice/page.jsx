@@ -138,7 +138,7 @@ export default function InvoicePage() {
       })
       return
     }
-    
+
     setProductForm({
       ...productForm,
       selectedProduct: product,
@@ -287,10 +287,10 @@ export default function InvoicePage() {
         {/* Table Header - Fixed */}
         <div className="shrink-0 border-b border-zinc-950/10 dark:border-white/10 h-11 flex items-center bg-white dark:bg-zinc-900">
           <div className="w-[9%] pl-6 text-sm font-medium text-zinc-500 dark:text-zinc-400">ID</div>
-          <div className="w-[17%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Invoice Number</div>
+          <div className="w-[17%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Invoice Number</div>
           <div className="w-[11%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Date</div>
-          <div className="w-[15%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Buyer Name</div>
-          <div className="w-[9%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Buyer Type</div>
+          <div className="w-[15%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Buyer Name</div>
+          <div className="w-[9%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Buyer Type</div>
           <div className="w-[10%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Status</div>
           <div className="w-[12%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Change Status</div>
           <div className="w-[17%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Schemas</div>
@@ -314,9 +314,8 @@ export default function InvoicePage() {
             currentInvoices.map((invoice, index) => (
               <div
                 key={invoice.id}
-                className={`flex items-center py-[1.1rem] border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${
-                  index === currentInvoices.length - 1 ? 'border-b-0' : ''
-                }`}
+                className={`flex items-center py-[1.1rem] border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${index === currentInvoices.length - 1 ? 'border-b-0' : ''
+                  }`}
               >
                 <div className="w-[9%] pl-6 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums">
                   {invoice.id}

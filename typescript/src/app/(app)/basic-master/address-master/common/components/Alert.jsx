@@ -36,7 +36,7 @@ export function ViewAlert({ isOpen, onClose, title, message, fields }) {
 /* ---------------------------------------------
    2) DELETE ALERT (Reusable)
 ---------------------------------------------- */
-export function DeleteAlert({ isOpen, onClose, title, message, onConfirm }) {
+export function DeleteAlert({ isOpen, onClose, title, message, onConfirm, itemName }) {
   const [loading, setLoading] = useState(false)
 
   const handleDelete = () => {
@@ -73,6 +73,7 @@ export function EditAlert({
   message,
   fields,              // { districtId: value, cityName: value }
   dropdowns = {},      // { districtId: [{id:1,name:'A'}] }
+  fieldConfig,
   onSave
 }) {
   const [form, setForm] = useState({})
@@ -157,6 +158,7 @@ export function AddAlert({
   fields,
 
   dropdowns = {},
+  fieldConfig,
   onSave
 }) {
   const [form, setForm] = useState({})

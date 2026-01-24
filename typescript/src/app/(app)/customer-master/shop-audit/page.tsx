@@ -105,7 +105,7 @@ export default function ShopAuditPage() {
       const customer = customers.find((c) => c.name === payload.customer)
       const employee = employees.find((e) => e.name === payload.employee)
       const auditType = auditTypes.find((a) => a.name === payload.auditType)
-      
+
       setEditSelectedCustomer(customer || null)
       setEditSelectedEmployee(employee || null)
       setEditForm({
@@ -158,14 +158,14 @@ export default function ShopAuditPage() {
       prev.map((audit) =>
         audit.id === selectedAudit.id
           ? {
-              ...audit,
-              customer: editSelectedCustomer?.name || audit.customer,
-              employee: editSelectedEmployee?.name || audit.employee,
-              auditType: auditType?.name || audit.auditType,
-              auditRemark: editForm.auditRemark || audit.auditRemark,
-              auditImage: editAuditImageFile?.name || audit.auditImage,
-              visit: editForm.visitDate || audit.visit,
-            }
+            ...audit,
+            customer: editSelectedCustomer?.name || audit.customer,
+            employee: editSelectedEmployee?.name || audit.employee,
+            auditType: auditType?.name || audit.auditType,
+            auditRemark: editForm.auditRemark || audit.auditRemark,
+            auditImage: editAuditImageFile?.name || audit.auditImage,
+            visit: editForm.visitDate || audit.visit,
+          }
           : audit
       )
     )
@@ -213,11 +213,11 @@ export default function ShopAuditPage() {
         stickyColumns={true}
         columns={[
           { key: 'id', label: 'ID', width: '100px' },
-          { key: 'customer', label: 'Customer', width: '180px' },
-          { key: 'auditType', label: 'Audit Type', width: '160px' },
-          { key: 'auditRemark', label: 'Audit Remark', width: '280px' },
-          { key: 'auditImage', label: 'Audit Image', width: '160px' },
-          { key: 'employee', label: 'Employee', width: '160px' },
+          { key: 'customer', label: 'Customer', width: '180px', flexible: true, align: 'left' },
+          { key: 'auditType', label: 'Audit Type', width: '160px', align: 'left' },
+          { key: 'auditRemark', label: 'Audit Remark', width: '280px', flexible: true, align: 'left' },
+          { key: 'auditImage', label: 'Audit Image', width: '160px', align: 'left' },
+          { key: 'employee', label: 'Employee', width: '160px', flexible: true, align: 'left' },
           { key: 'visit', label: 'Visit', width: '120px' },
         ]}
         renderActions={(row: any) => (

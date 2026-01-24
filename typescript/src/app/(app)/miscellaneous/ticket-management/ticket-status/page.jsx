@@ -94,9 +94,9 @@ export default function TicketStatusPage() {
       <div className="flex flex-1 flex-col rounded-lg border border-zinc-950/10 dark:border-white/10 overflow-hidden min-h-0">
         {/* Table Header */}
         <div className="shrink-0 border-b border-zinc-950/10 dark:border-white/10 h-11 flex items-center bg-white dark:bg-zinc-900">
-          <div className="w-[15%] pl-6 text-sm font-medium text-zinc-500 dark:text-zinc-400">ID</div>
-          <div className="w-[55%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Status Name</div>
-          <div className="w-[30%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Actions</div>
+          <div className="w-[100px] pl-6 text-sm font-medium text-zinc-500 dark:text-zinc-400">ID</div>
+          <div className="flex-1 text-sm font-medium text-zinc-500 dark:text-zinc-400">Status Name</div>
+          <div className="w-[160px] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Actions</div>
         </div>
 
         {/* Scrollable Table Body */}
@@ -117,14 +117,13 @@ export default function TicketStatusPage() {
             currentStatuses.map((status, index) => (
               <div
                 key={status.id}
-                className={`flex items-center py-[1.1rem] border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${
-                  index === currentStatuses.length - 1 ? 'border-b-0' : ''
-                }`}
+                className={`flex items-center py-[1.1rem] border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${index === currentStatuses.length - 1 ? 'border-b-0' : ''
+                  }`}
               >
-                <div className="w-[15%] pl-6 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums">
+                <div className="w-[100px] pl-6 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums">
                   {status.id}
                 </div>
-                <div className="w-[55%] text-sm font-medium text-zinc-950 dark:text-white">
+                <div className="flex-1 text-sm font-medium text-zinc-950 dark:text-white">
                   {status.name}
                 </div>
                 <div className="w-[160px] px-4 flex items-center justify-center">

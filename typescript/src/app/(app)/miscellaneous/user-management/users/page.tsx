@@ -746,7 +746,7 @@ export default function UsersPage() {
   }
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col" style={{ height: 'calc(100vh - 110px)' }}>
       {/* Header */}
       <div className="sticky top-0 z-20 bg-white dark:bg-zinc-900 pb-4 shrink-0">
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -764,13 +764,13 @@ export default function UsersPage() {
       </div>
 
       {/* Table Card */}
-      <div className="flex flex-col rounded-lg border border-zinc-950/10 dark:border-white/10 overflow-hidden">
+      <div className="flex flex-1 flex-col rounded-lg border border-zinc-950/10 dark:border-white/10 overflow-hidden min-h-0">
         {/* Content Container */}
-        <div className="overflow-x-auto overflow-y-hidden [&::-webkit-scrollbar]:h-0">
-          <div style={{ minWidth: '1800px' }}>
+        <div className="flex-1 overflow-x-auto overflow-y-auto [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-zinc-300 [&::-webkit-scrollbar-thumb]:rounded-full dark:[&::-webkit-scrollbar-thumb]:bg-zinc-600">
+          <div className="min-w-full w-max">
             {/* Sticky Table Header */}
             <div className="shrink-0 border-b border-zinc-950/10 dark:border-white/10 h-11 flex items-center bg-white dark:bg-zinc-900 sticky top-0 z-10">
-              <div className="w-[80px] pl-6 text-sm font-medium text-zinc-500 dark:text-zinc-400">ID</div>
+              <div className="w-[80px] pl-6 text-sm font-medium text-zinc-500 dark:text-zinc-400 sticky left-0 z-20 bg-white dark:bg-zinc-900 shadow-[1px_0_0_0_rgba(0,0,0,0.05)] dark:shadow-[1px_0_0_0_rgba(255,255,255,0.05)]">ID</div>
               <div className="w-[180px] text-sm font-medium text-zinc-500 dark:text-zinc-400">Name</div>
               <div className="w-[150px] text-sm font-medium text-zinc-500 dark:text-zinc-400">Username</div>
               <div className="w-[220px] text-sm font-medium text-zinc-500 dark:text-zinc-400">Email</div>
@@ -779,7 +779,7 @@ export default function UsersPage() {
               <div className="w-[160px] text-sm font-medium text-zinc-500 dark:text-zinc-400">Customer Type</div>
               <div className="w-[180px] text-sm font-medium text-zinc-500 dark:text-zinc-400">Customer</div>
               <div className="w-[180px] text-sm font-medium text-zinc-500 dark:text-zinc-400">Employee</div>
-              <div className="w-[160px] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Actions</div>
+              <div className="w-[160px] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center sticky right-0 z-20 bg-white dark:bg-zinc-900 shadow-[-1px_0_0_0_rgba(0,0,0,0.05)] dark:shadow-[-1px_0_0_0_rgba(255,255,255,0.05)]">Actions</div>
             </div>
 
             {/* Scrollable Table Body */}
@@ -791,11 +791,10 @@ export default function UsersPage() {
               currentUsers.map((user, index) => (
                 <div
                   key={user.id}
-                  className={`flex items-center py-[1.1rem] border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${
-                    index === currentUsers.length - 1 ? 'border-b-0' : ''
-                  }`}
+                  className={`group flex items-center py-[1.1rem] border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${index === currentUsers.length - 1 ? 'border-b-0' : ''
+                    }`}
                 >
-                  <div className="w-[80px] pl-6 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums">{user.id}</div>
+                  <div className="w-[80px] pl-6 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums sticky left-0 z-10 bg-white dark:bg-zinc-900 group-hover:bg-zinc-50 dark:group-hover:bg-zinc-800/50 shadow-[1px_0_0_0_rgba(0,0,0,0.05)] dark:shadow-[1px_0_0_0_rgba(255,255,255,0.05)]">{user.id}</div>
                   <div className="w-[180px] text-sm font-medium text-zinc-950 dark:text-white truncate pr-4">
                     {user.name}
                   </div>
@@ -814,7 +813,7 @@ export default function UsersPage() {
                   <div className="w-[180px] text-sm text-zinc-600 dark:text-zinc-300 truncate pr-4">
                     {user.employee || '-'}
                   </div>
-                  <div className="w-[160px] px-4 flex items-center justify-center">
+                  <div className="w-[160px] px-4 flex items-center justify-center sticky right-0 z-10 bg-white dark:bg-zinc-900 group-hover:bg-zinc-50 dark:group-hover:bg-zinc-800/50 shadow-[-1px_0_0_0_rgba(0,0,0,0.05)] dark:shadow-[-1px_0_0_0_rgba(255,255,255,0.05)]">
                     <Actions
                       onView={() => handleView(user)}
                       onEdit={() => handleEdit(user)}
@@ -824,13 +823,6 @@ export default function UsersPage() {
                 </div>
               ))
             )}
-          </div>
-        </div>
-
-        {/* Sticky Horizontal Scrollbar at Bottom */}
-        <div className="flex shrink-0 sticky bottom-0 bg-white dark:bg-zinc-900">
-          <div className="flex-1 overflow-x-auto overflow-y-hidden [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-zinc-300 [&::-webkit-scrollbar-thumb]:rounded-full dark:[&::-webkit-scrollbar-thumb]:bg-zinc-600">
-            <div style={{ width: '1800px', height: '1px' }}></div>
           </div>
         </div>
 

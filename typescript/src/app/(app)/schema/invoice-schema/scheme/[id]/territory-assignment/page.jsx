@@ -7,11 +7,11 @@ import Actions from '../../../../../basic-master/address-master/common/component
 import Header from '../../../../../basic-master/address-master/common/components/Header.jsx'
 import CommonPagination from '../../../../../basic-master/address-master/common/components/Pagination.jsx'
 import CommonTable from '../../../../../basic-master/address-master/common/components/Table.jsx'
-import { 
-  ViewAlert, 
-  EditAlert, 
-  DeleteAlert, 
-  AddAlert 
+import {
+  ViewAlert,
+  EditAlert,
+  DeleteAlert,
+  AddAlert
 } from '../../../../../basic-master/address-master/common/components/Alert.jsx'
 
 // ============================================================================
@@ -189,11 +189,11 @@ export default function TerritoryAssignmentPage() {
       prev.map(assignment =>
         assignment.id === selectedAssignment.id
           ? {
-              ...assignment,
-              type: form.type,
-              schemeOn: form.schemeOn,
-              schemeRegion: form.schemeRegion,
-            }
+            ...assignment,
+            type: form.type,
+            schemeOn: form.schemeOn,
+            schemeRegion: form.schemeRegion,
+          }
           : assignment
       )
     )
@@ -259,10 +259,10 @@ export default function TerritoryAssignmentPage() {
         stickyColumns={true}
         columns={[
           { key: 'id', label: 'ID', width: '80px' },
-          { key: 'invoiceScheme', label: 'Invoice Scheme', width: '250px' },
-          { key: 'type', label: 'Type', width: '150px' },
-          { key: 'schemeOn', label: 'Scheme On', width: '150px' },
-          { key: 'schemeRegion', label: 'Scheme Region', width: '200px' },
+          { key: 'invoiceScheme', label: 'Invoice Scheme', width: '250px', flexible: true, align: 'left' },
+          { key: 'type', label: 'Type', width: '150px', align: 'left' },
+          { key: 'schemeOn', label: 'Scheme On', width: '150px', align: 'left' },
+          { key: 'schemeRegion', label: 'Scheme Region', width: '200px', flexible: true, align: 'left' },
         ]}
         renderActions={(row) => (
           <Actions

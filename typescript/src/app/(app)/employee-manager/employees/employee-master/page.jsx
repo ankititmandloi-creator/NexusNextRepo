@@ -37,12 +37,12 @@ const ITEMS_PER_PAGE = 10
 
 function DeleteIcon({ className }) {
   return (
-    <svg 
-      width="16" 
-      height="16" 
-      viewBox="0 0 24 24" 
-      fill="none" 
-      stroke="currentColor" 
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
       strokeWidth="2"
       className={className}
     >
@@ -205,7 +205,7 @@ function DeleteEmployeeAlert({ isOpen, onClose, employee, onConfirm }) {
     <Alert open={isOpen} onClose={onClose}>
       <AlertTitle>Are you sure you want to deactivate this employee?</AlertTitle>
       <AlertDescription>
-        You are about to deactivate <strong className="text-zinc-900 dark:text-white">{employee.name}</strong>. 
+        You are about to deactivate <strong className="text-zinc-900 dark:text-white">{employee.name}</strong>.
         The employee status will be set to "Deactive".
       </AlertDescription>
       <AlertActions>
@@ -278,7 +278,7 @@ function EmployeeFormAlert({ isOpen, onClose, employee, employees, onSave, mode 
       <AlertBody>
         <div className="max-h-[60vh] overflow-y-auto pr-2">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div>
+            <div>
               <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Name *</label>
               <Input value={formState.name} onChange={(e) => updateForm("name", e.target.value)} placeholder="Employee name" />
             </div>
@@ -293,119 +293,119 @@ function EmployeeFormAlert({ isOpen, onClose, employee, employees, onSave, mode 
               <Input value={formState.email} onChange={(e) => updateForm("email", e.target.value)} type="email" />
             </div>
 
-                <div>
+            <div>
               <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Mobile *</label>
               <Input value={formState.mobileNumber} onChange={(e) => updateForm("mobileNumber", e.target.value)} />
-                </div>
+            </div>
 
-                <div>
+            <div>
               <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Alternate Number</label>
               <Input value={formState.alternateNumber} onChange={(e) => updateForm("alternateNumber", e.target.value)} />
-                </div>
+            </div>
 
-                <div>
+            <div>
               <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Address</label>
               <Input value={formState.address} onChange={(e) => updateForm("address", e.target.value)} />
-                </div>
+            </div>
 
-                <div>
+            <div>
               <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Designation *</label>
               <Listbox value={formState.designation} onChange={(v) => updateForm("designation", v)}>
                 {designationOptions.map(d => (
-                      <ListboxOption key={d} value={d}><ListboxLabel>{d}</ListboxLabel></ListboxOption>
-                    ))}
-                  </Listbox>
-                </div>
+                  <ListboxOption key={d} value={d}><ListboxLabel>{d}</ListboxLabel></ListboxOption>
+                ))}
+              </Listbox>
+            </div>
 
-                <div>
+            <div>
               <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Reporting To</label>
               <Listbox value={formState.reportingManager} onChange={(v) => updateForm("reportingManager", v)}>
                 {employees.map(emp => (
-                      <ListboxOption key={emp.id} value={emp.name}><ListboxLabel>{emp.name}</ListboxLabel></ListboxOption>
-                    ))}
-                  </Listbox>
-                </div>
+                  <ListboxOption key={emp.id} value={emp.name}><ListboxLabel>{emp.name}</ListboxLabel></ListboxOption>
+                ))}
+              </Listbox>
+            </div>
 
-                <div>
+            <div>
               <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Status *</label>
               <Listbox value={formState.status} onChange={(v) => updateForm("status", v)}>
                 {statusOptions.map(s => (
-                      <ListboxOption key={s} value={s}><ListboxLabel>{s}</ListboxLabel></ListboxOption>
-                    ))}
-                  </Listbox>
-                </div>
-              </div>
+                  <ListboxOption key={s} value={s}><ListboxLabel>{s}</ListboxLabel></ListboxOption>
+                ))}
+              </Listbox>
+            </div>
+          </div>
 
-              {/* Regions + Roles */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
-                <div>
-                  <div className="flex justify-between items-center">
+          {/* Regions + Roles */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+            <div>
+              <div className="flex justify-between items-center">
                 <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Region Tagging</p>
-                    <div className="text-xs flex gap-2">
+                <div className="text-xs flex gap-2">
                   <button className="text-blue-600 hover:text-blue-700" onClick={() => updateForm("regions", regionOptions)}>Select All</button>
                   <span>|</span>
                   <button className="text-blue-600 hover:text-blue-700" onClick={() => updateForm("regions", [])}>Clear</button>
-                    </div>
-                  </div>
-                  <CheckboxGroup className="grid grid-cols-2 gap-2 mt-2">
+                </div>
+              </div>
+              <CheckboxGroup className="grid grid-cols-2 gap-2 mt-2">
                 {regionOptions.map(r => (
-                      <CheckboxField key={r}>
+                  <CheckboxField key={r}>
                     <Checkbox checked={formState.regions.includes(r)} onChange={() => toggleSelection("regions", r)} />
                     <span className="text-sm text-zinc-700 dark:text-zinc-300">{r}</span>
-                      </CheckboxField>
-                    ))}
-                  </CheckboxGroup>
-                </div>
+                  </CheckboxField>
+                ))}
+              </CheckboxGroup>
+            </div>
 
-                <div>
-                  <div className="flex justify-between items-center">
+            <div>
+              <div className="flex justify-between items-center">
                 <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Roles</p>
-                    <div className="text-xs flex gap-2">
+                <div className="text-xs flex gap-2">
                   <button className="text-blue-600 hover:text-blue-700" onClick={() => updateForm("roles", rolesOptions)}>Select All</button>
                   <span>|</span>
                   <button className="text-blue-600 hover:text-blue-700" onClick={() => updateForm("roles", [])}>Clear</button>
-                    </div>
-                  </div>
-                  <CheckboxGroup className="grid grid-cols-2 gap-2 mt-2">
-                {rolesOptions.map(role => (
-                      <CheckboxField key={role}>
-                    <Checkbox checked={formState.roles.includes(role)} onChange={() => toggleSelection("roles", role)} />
-                    <span className="text-sm text-zinc-700 dark:text-zinc-300">{role}</span>
-                      </CheckboxField>
-                    ))}
-                  </CheckboxGroup>
                 </div>
               </div>
+              <CheckboxGroup className="grid grid-cols-2 gap-2 mt-2">
+                {rolesOptions.map(role => (
+                  <CheckboxField key={role}>
+                    <Checkbox checked={formState.roles.includes(role)} onChange={() => toggleSelection("roles", role)} />
+                    <span className="text-sm text-zinc-700 dark:text-zinc-300">{role}</span>
+                  </CheckboxField>
+                ))}
+              </CheckboxGroup>
+            </div>
+          </div>
 
-              {/* Profile */}
-              <div className="mt-6">
+          {/* Profile */}
+          <div className="mt-6">
             <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">Profile Picture</p>
             <label className="border-dashed border-2 border-zinc-300 dark:border-zinc-600 p-4 rounded-lg flex justify-center cursor-pointer hover:border-zinc-400 dark:hover:border-zinc-500 transition-colors">
               <input type="file" className="hidden" accept="image/*" onChange={(e) => handleProfilePicture(e.target.files)} />
               <span className="text-sm text-zinc-500">{formState.profilePictureName || "Click to upload"}</span>
-                </label>
-              </div>
+            </label>
+          </div>
 
-              {/* Expense & Location */}
-              <div className="grid sm:grid-cols-2 gap-4 mt-6">
-                <div>
+          {/* Expense & Location */}
+          <div className="grid sm:grid-cols-2 gap-4 mt-6">
+            <div>
               <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Expense Policy</label>
               <Listbox value={formState.expensePolicy} onChange={(v) => updateForm("expensePolicy", v)}>
                 {expensePolicies.map(p => (
-                      <ListboxOption key={p} value={p}><ListboxLabel>{p}</ListboxLabel></ListboxOption>
-                    ))}
-                  </Listbox>
-                </div>
+                  <ListboxOption key={p} value={p}><ListboxLabel>{p}</ListboxLabel></ListboxOption>
+                ))}
+              </Listbox>
+            </div>
 
-                <div>
+            <div>
               <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Base Location</label>
               <Listbox value={formState.baseLocation} onChange={(v) => updateForm("baseLocation", v)}>
                 {baseLocations.map(l => (
-                      <ListboxOption key={l} value={l}><ListboxLabel>{l}</ListboxLabel></ListboxOption>
-                    ))}
-                  </Listbox>
-                </div>
-              </div>
+                  <ListboxOption key={l} value={l}><ListboxLabel>{l}</ListboxLabel></ListboxOption>
+                ))}
+              </Listbox>
+            </div>
+          </div>
         </div>
       </AlertBody>
       <AlertActions>
@@ -531,7 +531,7 @@ export default function EmployeeMasterPage() {
             </Button>
           </div>
         </div>
-            </div>
+      </div>
 
       {/* Table Card */}
       <div className="flex flex-1 flex-col rounded-lg border border-zinc-950/10 dark:border-white/10 overflow-hidden min-h-0">
@@ -546,12 +546,12 @@ export default function EmployeeMasterPage() {
           <div className="min-w-[1100px] flex flex-col h-full">
             {/* Table Header - Fixed */}
             <div className="shrink-0 border-b border-zinc-950/10 dark:border-white/10 h-11 flex items-center bg-white dark:bg-zinc-900">
-              <div className="w-[100px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Code</div>
-              <div className="w-[180px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Name</div>
-              <div className="w-[130px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Designation</div>
-              <div className="w-[130px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Mobile</div>
-              <div className="w-[220px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Email</div>
-              <div className="w-[180px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Reporting Manager</div>
+              <div className="w-[100px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Code</div>
+              <div className="w-[180px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Name</div>
+              <div className="w-[130px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Designation</div>
+              <div className="w-[130px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Mobile</div>
+              <div className="w-[220px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Email</div>
+              <div className="w-[180px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Reporting Manager</div>
               <div className="w-[90px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Status</div>
               <div className="flex-1 min-w-[130px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Actions</div>
             </div>
@@ -570,56 +570,54 @@ export default function EmployeeMasterPage() {
                 </div>
               ) : (
                 currentEmployees.map((employee, index) => (
-                  <div 
-                    key={employee.id} 
-                    className={`flex items-center py-4 border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${
-                      index === currentEmployees.length - 1 ? 'border-b-0' : ''
-                    }`}
+                  <div
+                    key={employee.id}
+                    className={`flex items-center py-4 border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${index === currentEmployees.length - 1 ? 'border-b-0' : ''
+                      }`}
                   >
-                    <div className="w-[100px] px-4 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums text-center">
+                    <div className="w-[100px] px-4 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums text-left">
                       {employee.code}
                     </div>
-                    <div className="w-[180px] px-4 text-sm font-medium text-zinc-950 dark:text-white truncate text-center">
+                    <div className="w-[180px] px-4 text-sm font-medium text-zinc-950 dark:text-white truncate text-left">
                       {employee.name}
                     </div>
-                    <div className="w-[130px] px-4 text-sm text-zinc-600 dark:text-zinc-400 text-center">
+                    <div className="w-[130px] px-4 text-sm text-zinc-600 dark:text-zinc-400 text-left">
                       {employee.designation}
                     </div>
-                    <div className="w-[130px] px-4 text-sm text-zinc-600 dark:text-zinc-400 tabular-nums text-center">
+                    <div className="w-[130px] px-4 text-sm text-zinc-600 dark:text-zinc-400 tabular-nums text-left">
                       {employee.mobileNumber}
                     </div>
-                    <div className="w-[220px] px-4 text-sm text-zinc-600 dark:text-zinc-400 truncate text-center">
+                    <div className="w-[220px] px-4 text-sm text-zinc-600 dark:text-zinc-400 truncate text-left">
                       {employee.email}
                     </div>
-                    <div className="w-[180px] px-4 text-sm text-zinc-600 dark:text-zinc-400 truncate text-center">
+                    <div className="w-[180px] px-4 text-sm text-zinc-600 dark:text-zinc-400 truncate text-left">
                       {employee.reportingManager || '—'}
                     </div>
                     <div className="w-[90px] px-4 text-center">
-                      <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${
-                        employee.status === 'Active' 
-                          ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' 
+                      <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${employee.status === 'Active'
+                          ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
                           : 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'
-                      }`}>
+                        }`}>
                         {employee.status}
                       </span>
                     </div>
                     <div className="flex-1 min-w-[130px] px-4 flex items-center justify-center gap-3">
-                      <ActionButton 
-                        variant="view" 
+                      <ActionButton
+                        variant="view"
                         title="View"
                         onClick={() => handleView(employee)}
                       >
                         <EyeIcon className="w-4 h-4" />
                       </ActionButton>
-                      <ActionButton 
-                        variant="edit" 
+                      <ActionButton
+                        variant="edit"
                         title="Edit"
                         onClick={() => handleEdit(employee)}
                       >
                         <PencilSquareIcon className="w-4 h-4" />
                       </ActionButton>
-                      <ActionButton 
-                        variant="delete" 
+                      <ActionButton
+                        variant="delete"
                         title="Deactivate"
                         onClick={() => handleDelete(employee)}
                       >
@@ -648,11 +646,10 @@ export default function EmployeeMasterPage() {
                 <button
                   key={page}
                   onClick={() => handlePageChange(page)}
-                  className={`px-3 py-1 mx-1 text-sm rounded ${
-                    page === currentPage
+                  className={`px-3 py-1 mx-1 text-sm rounded ${page === currentPage
                       ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900'
                       : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
-                  }`}
+                    }`}
                 >
                   {page}
                 </button>

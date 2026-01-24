@@ -6,11 +6,11 @@ import Actions from '../common/components/Actions.jsx'
 import Header from '../common/components/Header.jsx'
 import CommonPagination from '../common/components/Pagination.jsx'
 import CommonTable from '../common/components/Table.jsx'
-import { 
-  ViewAlert, 
-  EditAlert, 
-  DeleteAlert, 
-  AddAlert 
+import {
+  ViewAlert,
+  EditAlert,
+  DeleteAlert,
+  AddAlert
 } from '../common/components/Alert.jsx'
 
 // ============================================================================
@@ -142,28 +142,29 @@ export default function CityPage() {
   // CRUD HANDLERS - Ready for backend integration
   // ========================================================================
 
-    const handleAddCity = (form) => {
+  const handleAddCity = (form) => {
     const newId = cities.length > 0 ? Math.max(...cities.map(c => c.id)) + 1 : 1
     const districtName = districts.find(d => d.id == form.districtId)?.name
 
-    setCities(prev => [...prev, { id: newId,districtId: Number(form.districtId),districtName, cityName: form.cityName,
+    setCities(prev => [...prev, {
+      id: newId, districtId: Number(form.districtId), districtName, cityName: form.cityName,
     }])
-    }
+  }
 
-    const handleSaveEdit = (updated) => {
-      setCities(prev =>
-        prev.map(c =>
-          c.id === selectedCity.id
-            ? {
-                ...c,
-                districtId: Number(updated.districtId),
-                districtName: districts.find(d => d.id == updated.districtId)?.name,
-                cityName: updated.cityName,
-              }
-            : c
-        )
+  const handleSaveEdit = (updated) => {
+    setCities(prev =>
+      prev.map(c =>
+        c.id === selectedCity.id
+          ? {
+            ...c,
+            districtId: Number(updated.districtId),
+            districtName: districts.find(d => d.id == updated.districtId)?.name,
+            cityName: updated.cityName,
+          }
+          : c
       )
-    }
+    )
+  }
 
 
   const handleConfirmDelete = () => {
@@ -191,16 +192,16 @@ export default function CityPage() {
         ]}
       />
 
-      
+
 
       {/* Table */}
-        <CommonTable
+      <CommonTable
         data={currentCities}
-        emptyMessage="No cities found. Click 'Add City' to create one."   
+        emptyMessage="No cities found. Click 'Add City' to create one."
         columns={[
           { key: 'id', label: 'ID', width: 100 },
-          { key: 'districtName', label: 'District' },
-          { key: 'cityName', label: 'City Name' },
+          { key: 'districtName', label: 'District', flexible: true, align: 'left' },
+          { key: 'cityName', label: 'City Name', flexible: true, align: 'left' },
         ]}
         renderActions={(city) => (
           <Actions
@@ -211,15 +212,15 @@ export default function CityPage() {
         )}
       />
 
-        {/* Pagination Footer */}
-        <CommonPagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          onPageChange={handlePageChange}
-        />
-      
+      {/* Pagination Footer */}
+      <CommonPagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPageChange={handlePageChange}
+      />
 
-      
+
+
 
       {/* ================================================================== */}
       {/* ALERT MODALS */}

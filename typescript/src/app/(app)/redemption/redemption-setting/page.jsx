@@ -122,15 +122,15 @@ export default function RedemptionSettingPage() {
       prev.map((setting) =>
         setting.id === selectedSetting.id
           ? {
-              ...setting,
-              redemptionTitle: editForm.redemptionTitle || setting.redemptionTitle,
-              minimumBlockPoint: editForm.minimumBlockPoint
-                ? Number(editForm.minimumBlockPoint)
-                : setting.minimumBlockPoint,
-              maxRedeemPercent: editForm.maxRedeemPercent
-                ? Number(editForm.maxRedeemPercent)
-                : setting.maxRedeemPercent,
-            }
+            ...setting,
+            redemptionTitle: editForm.redemptionTitle || setting.redemptionTitle,
+            minimumBlockPoint: editForm.minimumBlockPoint
+              ? Number(editForm.minimumBlockPoint)
+              : setting.minimumBlockPoint,
+            maxRedeemPercent: editForm.maxRedeemPercent
+              ? Number(editForm.maxRedeemPercent)
+              : setting.maxRedeemPercent,
+          }
           : setting
       )
     )
@@ -182,8 +182,8 @@ export default function RedemptionSettingPage() {
         actionColumnWidth="150px"
         columns={[
           { key: 'id', label: 'ID', width: '120px' },
-          { key: 'redemptionTitle', label: 'Redemption Title', width: '220px' },
-          { key: 'customerType', label: 'Customer Type', width: '160px' },
+          { key: 'redemptionTitle', label: 'Redemption Title', width: '220px', flexible: true, align: 'left' },
+          { key: 'customerType', label: 'Customer Type', width: '160px', align: 'left' },
           { key: 'windowStartDate', label: 'Window Start Date', width: '160px' },
           { key: 'windowEndDate', label: 'Window End Date', width: '160px' },
           { key: 'minimumBlockPoint', label: 'Minimum Block Point', width: '180px' },

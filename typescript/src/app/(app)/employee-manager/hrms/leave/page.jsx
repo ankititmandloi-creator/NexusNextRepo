@@ -246,15 +246,15 @@ export default function LeavePage() {
       prev.map(leave =>
         leave.id === selectedLeave.id
           ? {
-              ...leave,
-              employeeId: updatedData.employeeId,
-              employeeName: employees.find(emp => emp.id == updatedData.employeeId)?.name || leave.employeeName,
-              leaveDate: updatedData.leaveDate,
-              remark: updatedData.remark,
-              approvalStatus: updatedData.approvalStatus,
-              approvedOn: updatedData.approvedOn,
-              approvedBy: updatedData.approvedBy,
-            }
+            ...leave,
+            employeeId: updatedData.employeeId,
+            employeeName: employees.find(emp => emp.id == updatedData.employeeId)?.name || leave.employeeName,
+            leaveDate: updatedData.leaveDate,
+            remark: updatedData.remark,
+            approvalStatus: updatedData.approvalStatus,
+            approvedOn: updatedData.approvedOn,
+            approvedBy: updatedData.approvedBy,
+          }
           : leave
       )
     )
@@ -311,10 +311,10 @@ export default function LeavePage() {
         data={currentLeaves.map(leave => ({
           id: leave.id,
           employeeName: leave.employeeName,
-          leaveDate: new Date(leave.leaveDate).toLocaleDateString('en-US', { 
-            month: 'short', 
-            day: 'numeric', 
-            year: 'numeric' 
+          leaveDate: new Date(leave.leaveDate).toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric'
           }),
           remark: leave.remark || '-',
           approvalStatus: (
@@ -322,10 +322,10 @@ export default function LeavePage() {
               {leave.approvalStatus}
             </span>
           ),
-          approvedOn: leave.approvedOn ? new Date(leave.approvedOn).toLocaleDateString('en-US', { 
-            month: 'short', 
-            day: 'numeric', 
-            year: 'numeric' 
+          approvedOn: leave.approvedOn ? new Date(leave.approvedOn).toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric'
           }) : '-',
           approvedBy: leave.approvedBy || '-',
           raw: leave,
@@ -335,12 +335,12 @@ export default function LeavePage() {
         stickyColumns={true}
         columns={[
           { key: 'id', label: 'ID', width: '80px' },
-          { key: 'employeeName', label: 'Employee Name', width: '180px' },
+          { key: 'employeeName', label: 'Employee Name', width: '180px', flexible: true, align: 'left' },
           { key: 'leaveDate', label: 'Leave Date', width: '130px' },
-          { key: 'remark', label: 'Remark', width: '220px' },
+          { key: 'remark', label: 'Remark', width: '220px', flexible: true, align: 'left' },
           { key: 'approvalStatus', label: 'Approval Status', width: '150px' },
           { key: 'approvedOn', label: 'Approved On', width: '130px' },
-          { key: 'approvedBy', label: 'Approved By', width: '150px' },
+          { key: 'approvedBy', label: 'Approved By', width: '150px', flexible: true, align: 'left' },
         ]}
         renderActions={(row) => (
           <Actions
@@ -380,7 +380,7 @@ export default function LeavePage() {
               [&::-webkit-scrollbar-thumb]:bg-zinc-300
               dark:[&::-webkit-scrollbar-thumb]:bg-zinc-600
               [&::-webkit-scrollbar-thumb]:rounded-full">
-              
+
               {/* Row 1: Employee and Leave Date */}
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
@@ -389,7 +389,7 @@ export default function LeavePage() {
                   </label>
                   <select
                     value={addForm.employeeId}
-                    onChange={(e) => setAddForm({...addForm, employeeId: e.target.value})}
+                    onChange={(e) => setAddForm({ ...addForm, employeeId: e.target.value })}
                     className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                   >
                     <option value="">Select Employee</option>
@@ -408,7 +408,7 @@ export default function LeavePage() {
                   <input
                     type="date"
                     value={addForm.leaveDate}
-                    onChange={(e) => setAddForm({...addForm, leaveDate: e.target.value})}
+                    onChange={(e) => setAddForm({ ...addForm, leaveDate: e.target.value })}
                     className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                   />
                 </div>
@@ -421,7 +421,7 @@ export default function LeavePage() {
                 </label>
                 <textarea
                   value={addForm.remark}
-                  onChange={(e) => setAddForm({...addForm, remark: e.target.value})}
+                  onChange={(e) => setAddForm({ ...addForm, remark: e.target.value })}
                   rows={3}
                   placeholder="Enter leave reason"
                   className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
@@ -431,7 +431,7 @@ export default function LeavePage() {
               {/* Approval Details Section */}
               <div className="pt-2 border-t border-zinc-200 dark:border-zinc-700">
                 <h4 className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 mb-3">Approval Details</h4>
-                
+
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
@@ -439,7 +439,7 @@ export default function LeavePage() {
                     </label>
                     <select
                       value={addForm.approvalStatus}
-                      onChange={(e) => setAddForm({...addForm, approvalStatus: e.target.value})}
+                      onChange={(e) => setAddForm({ ...addForm, approvalStatus: e.target.value })}
                       className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                     >
                       {approvalStatuses.map((status) => (
@@ -455,7 +455,7 @@ export default function LeavePage() {
                     <input
                       type="date"
                       value={addForm.approvedOn}
-                      onChange={(e) => setAddForm({...addForm, approvedOn: e.target.value})}
+                      onChange={(e) => setAddForm({ ...addForm, approvedOn: e.target.value })}
                       className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                     />
                   </div>
@@ -468,7 +468,7 @@ export default function LeavePage() {
                   <input
                     type="text"
                     value={addForm.approvedBy}
-                    onChange={(e) => setAddForm({...addForm, approvedBy: e.target.value})}
+                    onChange={(e) => setAddForm({ ...addForm, approvedBy: e.target.value })}
                     placeholder="Enter approver name"
                     className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                   />
@@ -552,7 +552,7 @@ export default function LeavePage() {
                   [&::-webkit-scrollbar-thumb]:bg-zinc-300
                   dark:[&::-webkit-scrollbar-thumb]:bg-zinc-600
                   [&::-webkit-scrollbar-thumb]:rounded-full">
-                  
+
                   {/* Row 1: Employee and Leave Date */}
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-1.5">
@@ -561,7 +561,7 @@ export default function LeavePage() {
                       </label>
                       <select
                         value={selectedLeave.employeeId}
-                        onChange={(e) => setSelectedLeave({...selectedLeave, employeeId: Number(e.target.value), employeeName: employees.find(emp => emp.id == e.target.value)?.name || selectedLeave.employeeName})}
+                        onChange={(e) => setSelectedLeave({ ...selectedLeave, employeeId: Number(e.target.value), employeeName: employees.find(emp => emp.id == e.target.value)?.name || selectedLeave.employeeName })}
                         className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                       >
                         <option value="">Select Employee</option>
@@ -580,7 +580,7 @@ export default function LeavePage() {
                       <input
                         type="date"
                         value={selectedLeave.leaveDate}
-                        onChange={(e) => setSelectedLeave({...selectedLeave, leaveDate: e.target.value})}
+                        onChange={(e) => setSelectedLeave({ ...selectedLeave, leaveDate: e.target.value })}
                         className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                       />
                     </div>
@@ -593,7 +593,7 @@ export default function LeavePage() {
                     </label>
                     <textarea
                       value={selectedLeave.remark}
-                      onChange={(e) => setSelectedLeave({...selectedLeave, remark: e.target.value})}
+                      onChange={(e) => setSelectedLeave({ ...selectedLeave, remark: e.target.value })}
                       rows={3}
                       placeholder="Enter leave reason"
                       className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
@@ -603,7 +603,7 @@ export default function LeavePage() {
                   {/* Approval Details Section */}
                   <div className="pt-2 border-t border-zinc-200 dark:border-zinc-700">
                     <h4 className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 mb-3">Approval Details</h4>
-                    
+
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-1.5">
                         <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
@@ -611,7 +611,7 @@ export default function LeavePage() {
                         </label>
                         <select
                           value={selectedLeave.approvalStatus}
-                          onChange={(e) => setSelectedLeave({...selectedLeave, approvalStatus: e.target.value})}
+                          onChange={(e) => setSelectedLeave({ ...selectedLeave, approvalStatus: e.target.value })}
                           className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                         >
                           {approvalStatuses.map((status) => (
@@ -627,7 +627,7 @@ export default function LeavePage() {
                         <input
                           type="date"
                           value={selectedLeave.approvedOn || ''}
-                          onChange={(e) => setSelectedLeave({...selectedLeave, approvedOn: e.target.value})}
+                          onChange={(e) => setSelectedLeave({ ...selectedLeave, approvedOn: e.target.value })}
                           className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                         />
                       </div>
@@ -640,7 +640,7 @@ export default function LeavePage() {
                       <input
                         type="text"
                         value={selectedLeave.approvedBy || ''}
-                        onChange={(e) => setSelectedLeave({...selectedLeave, approvedBy: e.target.value})}
+                        onChange={(e) => setSelectedLeave({ ...selectedLeave, approvedBy: e.target.value })}
                         placeholder="Enter approver name"
                         className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                       />

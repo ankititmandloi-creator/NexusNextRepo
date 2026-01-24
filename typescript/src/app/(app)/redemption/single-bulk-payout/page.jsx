@@ -121,10 +121,10 @@ export default function SingleBulkPayoutPage() {
       prev.map((payout) =>
         payout.id === selectedPayout.id
           ? {
-              ...payout,
-              requestCreatedBy: editForm.requestCreatedBy || payout.requestCreatedBy,
-              requestApprovedBy: editForm.requestApprovedBy || payout.requestApprovedBy,
-            }
+            ...payout,
+            requestCreatedBy: editForm.requestCreatedBy || payout.requestCreatedBy,
+            requestApprovedBy: editForm.requestApprovedBy || payout.requestApprovedBy,
+          }
           : payout
       )
     )
@@ -175,15 +175,15 @@ export default function SingleBulkPayoutPage() {
         actionColumnWidth="150px"
         columns={[
           { key: 'id', label: 'ID', width: '120px' },
-          { key: 'transactionNumber', label: 'Transaction Number', width: '180px' },
-          { key: 'requestRewardType', label: 'Request Reward Type', width: '180px' },
-          { key: 'customerType', label: 'Customer Type', width: '160px' },
+          { key: 'transactionNumber', label: 'Transaction Number', width: '180px', flexible: true, align: 'left' },
+          { key: 'requestRewardType', label: 'Request Reward Type', width: '180px', flexible: true, align: 'left' },
+          { key: 'customerType', label: 'Customer Type', width: '160px', align: 'left' },
           { key: 'payoutStartDate', label: 'Payout Start Date', width: '160px' },
           { key: 'payoutEndDate', label: 'Payout End Date', width: '160px' },
           { key: 'requestStatus', label: 'Request Status', width: '150px' },
           { key: 'isTDSApplicable', label: 'Is TDS Applicable?', width: '170px' },
-          { key: 'requestCreatedBy', label: 'Request Created By', width: '180px' },
-          { key: 'requestApprovedBy', label: 'Request Approved By', width: '190px' },
+          { key: 'requestCreatedBy', label: 'Request Created By', width: '180px', flexible: true, align: 'left' },
+          { key: 'requestApprovedBy', label: 'Request Approved By', width: '190px', flexible: true, align: 'left' },
         ]}
         renderActions={(row) => (
           <Actions

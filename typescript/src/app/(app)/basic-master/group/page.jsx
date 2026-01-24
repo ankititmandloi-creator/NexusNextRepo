@@ -432,16 +432,16 @@ export default function GroupPage() {
             <div className="shrink-0 border-b border-zinc-950/10 dark:border-white/10 h-11 
               flex items-center bg-white dark:bg-zinc-900"
             >
-              <div className="w-[80px] px-6 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">
+              <div className="w-[10%] pl-6 text-sm font-medium text-zinc-500 dark:text-zinc-400">
                 ID
               </div>
-              <div className="w-[200px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">
+              <div className="w-[30%] text-sm font-medium text-zinc-500 dark:text-zinc-400">
                 Name
               </div>
-              <div className="flex-1 px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">
+              <div className="w-[40%] text-sm font-medium text-zinc-500 dark:text-zinc-400">
                 Description
               </div>
-              <div className="w-[160px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">
+              <div className="w-[20%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">
                 Actions
               </div>
             </div>
@@ -463,23 +463,22 @@ export default function GroupPage() {
                   <div
                     key={group.id}
                     className={`flex items-center py-4 border-b border-zinc-950/5 dark:border-white/5 
-                      hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${
-                        index === currentGroups.length - 1 ? 'border-b-0' : ''
+                      hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${index === currentGroups.length - 1 ? 'border-b-0' : ''
                       }`}
                   >
-                    <div className="w-[80px] px-6 text-sm text-zinc-500 dark:text-zinc-400 text-center">
+                    <div className="w-[10%] pl-6 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums">
                       {group.id}
                     </div>
 
-                    <div className="w-[200px] px-4 text-sm font-medium text-zinc-950 dark:text-white text-center">
+                    <div className="w-[30%] text-sm font-medium text-zinc-950 dark:text-white">
                       {group.name}
                     </div>
 
-                    <div className="flex-1 px-4 text-sm text-zinc-600 dark:text-zinc-400 text-center truncate">
+                    <div className="w-[40%] text-sm text-zinc-600 dark:text-zinc-400 truncate">
                       {group.description}
                     </div>
 
-                    <div className="w-[160px] px-4 flex items-center justify-center gap-3">
+                    <div className="w-[20%] flex items-center justify-center gap-3">
                       <ActionButton
                         variant="view"
                         title="View"
@@ -534,11 +533,10 @@ export default function GroupPage() {
                   <button
                     key={page}
                     onClick={() => handlePageChange(page)}
-                    className={`px-3 py-1 mx-1 text-sm rounded ${
-                      page === currentPage
-                        ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900'
-                        : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
-                    }`}
+                    className={`px-3 py-1 mx-1 text-sm rounded ${page === currentPage
+                      ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900'
+                      : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                      }`}
                   >
                     {page}
                   </button>

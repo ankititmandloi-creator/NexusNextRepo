@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { Button } from '@/components/button'
 import Header from '@/app/(app)/basic-master/address-master/common/components/Header.jsx'
@@ -15,7 +15,9 @@ import { createProduct, updateProduct, deleteProduct } from './services/productA
 
 const ITEMS_PER_PAGE = 10
 
-export default function RewardProductsPage() {
+export const dynamic = 'force-dynamic'
+
+function RewardProductsContent() {
   const searchParams = useSearchParams()
   const baseSlug = searchParams.get('base')
 
@@ -36,7 +38,7 @@ export default function RewardProductsPage() {
   const [activeModal, setActiveModal] = useState(null)
   const [selectedProduct, setSelectedProduct] = useState(null)
   const [currentPage, setCurrentPage] = useState(1)
-  
+
   // Form states
   const [baseCategory, setBaseCategory] = useState('')
   const [productName, setProductName] = useState('')
@@ -135,7 +137,7 @@ export default function RewardProductsPage() {
     if (!trimmedName || !baseCategory) return
 
     setIsSubmitting(true)
-    
+
     try {
       const newProduct = await createProduct({
         name: trimmedName,
@@ -164,7 +166,7 @@ export default function RewardProductsPage() {
     if (!selectedProduct || !productName.trim()) return
 
     setIsSubmitting(true)
-    
+
     try {
       await updateProduct(selectedProduct.id, {
         name: productName,
@@ -185,20 +187,20 @@ export default function RewardProductsPage() {
         prev.map((product) =>
           product.id === selectedProduct.id
             ? {
-                ...product,
-                name: productName,
-                baseCategory: baseCategory || product.baseCategory,
-                code: code || product.code,
-                hsn: hsn || product.hsn,
-                basePrice: basePrice || product.basePrice,
-                listPrice: listPrice || product.listPrice,
-                mrp: mrp || product.mrp,
-                tax: tax || product.tax,
-                points: points || product.points,
-                details: details || product.details,
-                image: image || product.image,
-                rewardType: rewardType || product.rewardType,
-              }
+              ...product,
+              name: productName,
+              baseCategory: baseCategory || product.baseCategory,
+              code: code || product.code,
+              hsn: hsn || product.hsn,
+              basePrice: basePrice || product.basePrice,
+              listPrice: listPrice || product.listPrice,
+              mrp: mrp || product.mrp,
+              tax: tax || product.tax,
+              points: points || product.points,
+              details: details || product.details,
+              image: image || product.image,
+              rewardType: rewardType || product.rewardType,
+            }
             : product
         )
       )
@@ -211,9 +213,9 @@ export default function RewardProductsPage() {
 
   const handleDelete = async () => {
     if (!selectedProduct) return
-    
+
     setIsSubmitting(true)
-    
+
     try {
       await deleteProduct(selectedProduct.id)
       setProducts((prev) => prev.filter((product) => product.id !== selectedProduct.id))
@@ -289,15 +291,15 @@ export default function RewardProductsPage() {
         stickyColumns={true}
         columns={[
           { key: 'id', label: 'ID', width: '100px' },
-          { key: 'name', label: 'Name', width: '200px' },
-          { key: 'baseCategory', label: 'Base Category', width: '150px' },
-          { key: 'code', label: 'Code', width: '100px' },
+          { key: 'name', label: 'Name', width: '200px', flexible: true, align: 'left' },
+          { key: 'baseCategory', label: 'Base Category', width: '150px', flexible: true, align: 'left' },
+          { key: 'code', label: 'Code', width: '100px', align: 'left' },
           { key: 'basePrice', label: 'Base Price', width: '100px' },
           { key: 'mrp', label: 'MRP', width: '100px' },
           { key: 'tax', label: 'Tax', width: '80px' },
           { key: 'points', label: 'Points', width: '90px' },
           { key: 'image', label: 'Image', width: '100px' },
-          { key: 'rewardType', label: 'Reward Type', width: '130px' },
+          { key: 'rewardType', label: 'Reward Type', width: '130px', align: 'left' },
         ]}
         renderActions={(row) => (
           <Actions
@@ -350,5 +352,13 @@ export default function RewardProductsPage() {
         isSubmitting={isSubmitting}
       />
     </div>
+  )
+}
+
+export default function RewardProductsPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <RewardProductsContent />
+    </Suspense>
   )
 }

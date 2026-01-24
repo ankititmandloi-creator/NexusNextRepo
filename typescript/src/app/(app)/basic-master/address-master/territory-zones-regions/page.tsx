@@ -78,11 +78,11 @@ export default function TerritoryListPage() {
     const updatedTerritories = territories.map((territory) =>
       territory.id === selectedTerritory.id
         ? {
-            ...territory,
-            name: form.territoryName || territory.name,
-            slug: slugifyLabel(form.territoryName || territory.name),
-            description: form.description || territory.description,
-          }
+          ...territory,
+          name: form.territoryName || territory.name,
+          slug: slugifyLabel(form.territoryName || territory.name),
+          description: form.description || territory.description,
+        }
         : territory
     )
     updateTerritories(updatedTerritories)
@@ -138,8 +138,8 @@ export default function TerritoryListPage() {
         stickyColumns={true}
         columns={[
           { key: 'id', label: 'ID', width: '100px' },
-          { key: 'territoryName', label: 'Territory Name', flexible: true },
-          { key: 'details', label: 'Details', flexible: true },
+          { key: 'territoryName', label: 'Territory Name', flexible: true, align: 'left', className: 'pl-20' },
+          { key: 'details', label: 'Details', width: '100px' },
         ]}
         renderActions={(row) => (
           <Actions

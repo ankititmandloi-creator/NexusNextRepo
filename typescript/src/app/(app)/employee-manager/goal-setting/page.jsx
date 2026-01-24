@@ -486,14 +486,14 @@ export default function GoalSettingPage() {
       prev.map(goal =>
         goal.id === selectedGoal.id
           ? {
-              ...goal,
-              employeeId: Number(formData.get('employeeId')),
-              employeeName,
-              goalTitle: formData.get('goalTitle'),
-              startDate: formData.get('startDate'),
-              endDate: formData.get('endDate'),
-              goalStatus: formData.get('goalStatus'),
-            }
+            ...goal,
+            employeeId: Number(formData.get('employeeId')),
+            employeeName,
+            goalTitle: formData.get('goalTitle'),
+            startDate: formData.get('startDate'),
+            endDate: formData.get('endDate'),
+            goalStatus: formData.get('goalStatus'),
+          }
           : goal
       )
     )
@@ -570,13 +570,13 @@ export default function GoalSettingPage() {
           id: goal.id,
           employee: goal.employeeName,
           goalTitle: goal.goalTitle,
-          startDate: new Date(goal.startDate).toLocaleDateString('en-US', { 
-            month: 'short', 
+          startDate: new Date(goal.startDate).toLocaleDateString('en-US', {
+            month: 'short',
             day: 'numeric',
             year: 'numeric'
           }),
-          endDate: new Date(goal.endDate).toLocaleDateString('en-US', { 
-            month: 'short', 
+          endDate: new Date(goal.endDate).toLocaleDateString('en-US', {
+            month: 'short',
             day: 'numeric',
             year: 'numeric'
           }),
@@ -607,8 +607,8 @@ export default function GoalSettingPage() {
         stickyColumns={true}
         columns={[
           { key: 'id', label: 'ID', width: '80px' },
-          { key: 'employee', label: 'Employee', width: '180px' },
-          { key: 'goalTitle', label: 'Goal Title', width: '220px' },
+          { key: 'employee', label: 'Employee', width: '180px', flexible: true, align: 'left' },
+          { key: 'goalTitle', label: 'Goal Title', width: '220px', flexible: true, align: 'left' },
           { key: 'startDate', label: 'Start Date', width: '130px' },
           { key: 'endDate', label: 'End Date', width: '130px' },
           { key: 'goalStatus', label: 'Goal Status', width: '130px' },
@@ -657,8 +657,8 @@ export default function GoalSettingPage() {
                 <div>
                   <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1">Start Date</p>
                   <p className="text-sm text-zinc-900 dark:text-zinc-100">
-                    {new Date(selectedGoal.startDate).toLocaleDateString('en-US', { 
-                      month: 'long', 
+                    {new Date(selectedGoal.startDate).toLocaleDateString('en-US', {
+                      month: 'long',
                       day: 'numeric',
                       year: 'numeric'
                     })}
@@ -667,8 +667,8 @@ export default function GoalSettingPage() {
                 <div>
                   <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1">End Date</p>
                   <p className="text-sm text-zinc-900 dark:text-zinc-100">
-                    {new Date(selectedGoal.endDate).toLocaleDateString('en-US', { 
-                      month: 'long', 
+                    {new Date(selectedGoal.endDate).toLocaleDateString('en-US', {
+                      month: 'long',
                       day: 'numeric',
                       year: 'numeric'
                     })}
@@ -767,8 +767,8 @@ export default function GoalSettingPage() {
                 <div>
                   <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">Start Date</p>
                   <p className="text-sm text-zinc-900 dark:text-zinc-100">
-                    {new Date(selectedGoal.startDate).toLocaleDateString('en-US', { 
-                      month: 'short', 
+                    {new Date(selectedGoal.startDate).toLocaleDateString('en-US', {
+                      month: 'short',
                       day: 'numeric',
                       year: 'numeric'
                     })}
@@ -777,8 +777,8 @@ export default function GoalSettingPage() {
                 <div>
                   <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">End Date</p>
                   <p className="text-sm text-zinc-900 dark:text-zinc-100">
-                    {new Date(selectedGoal.endDate).toLocaleDateString('en-US', { 
-                      month: 'short', 
+                    {new Date(selectedGoal.endDate).toLocaleDateString('en-US', {
+                      month: 'short',
                       day: 'numeric',
                       year: 'numeric'
                     })}

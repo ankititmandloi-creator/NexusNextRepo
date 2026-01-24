@@ -119,21 +119,21 @@ export default function ProductMasterPage({ params }: PageProps) {
       prev.map((product) =>
         product.id === selectedProduct.id
           ? {
-              ...product,
-              name: form.productName || product.name,
-              code: form.productCode || product.code,
-              image: form.productImage || product.image,
-              quantity: form.productQuantity || product.quantity,
-              unit: form.productUnit || product.unit,
-              value: form.productValue || product.value,
-              couponGenerationFlag:
-                (form.couponGenerationFlag as 'Enabled' | 'Disabled') || product.couponGenerationFlag,
-              couponAllocationQuantity: form.couponAllocationQuantity || product.couponAllocationQuantity,
-              standardPacking: form.standardPacking || product.standardPacking,
-              moq: form.moq || product.moq,
-              basePrice: form.basePrice || product.basePrice,
-              status: form.status || product.status,
-            }
+            ...product,
+            name: form.productName || product.name,
+            code: form.productCode || product.code,
+            image: form.productImage || product.image,
+            quantity: form.productQuantity || product.quantity,
+            unit: form.productUnit || product.unit,
+            value: form.productValue || product.value,
+            couponGenerationFlag:
+              (form.couponGenerationFlag as 'Enabled' | 'Disabled') || product.couponGenerationFlag,
+            couponAllocationQuantity: form.couponAllocationQuantity || product.couponAllocationQuantity,
+            standardPacking: form.standardPacking || product.standardPacking,
+            moq: form.moq || product.moq,
+            basePrice: form.basePrice || product.basePrice,
+            status: form.status || product.status,
+          }
           : product
       )
     )
@@ -205,19 +205,19 @@ export default function ProductMasterPage({ params }: PageProps) {
         stickyColumns={true}
         columns={[
           { key: 'id', label: 'ID', width: '100px' },
-          { key: 'baseCategoryName', label: 'Base Category', width: '140px' },
-          { key: 'productName', label: 'Product Name', width: '150px' },
-          { key: 'productCode', label: 'Product Code', width: '120px' },
+          { key: 'baseCategoryName', label: 'Base Category', width: '180px', flexible: true, align: 'left' },
+          { key: 'productName', label: 'Product Name', width: '200px', flexible: true, align: 'left' },
+          { key: 'productCode', label: 'Product Code', width: '140px', flexible: true, align: 'left' },
           { key: 'productImage', label: 'Image', width: '80px' },
-          { key: 'productQuantity', label: 'Quantity', width: '90px' },
-          { key: 'productUnit', label: 'Unit', width: '80px' },
-          { key: 'productValue', label: 'Value', width: '100px' },
-          { key: 'couponGenerationFlag', label: 'Coupon Flag', width: '110px' },
-          { key: 'couponAllocationQuantity', label: 'Coupon Qty', width: '100px' },
-          { key: 'standardPacking', label: 'Packing', width: '100px' },
+          { key: 'productQuantity', label: 'Quantity', width: '100px' },
+          { key: 'productUnit', label: 'Unit', width: '80px', align: 'left' },
+          { key: 'productValue', label: 'Value', width: '110px' },
+          { key: 'couponGenerationFlag', label: 'Coupon Flag', width: '130px' },
+          { key: 'couponAllocationQuantity', label: 'Coupon Qty', width: '120px' },
+          { key: 'standardPacking', label: 'Packing', width: '120px', align: 'left' },
           { key: 'moq', label: 'MOQ', width: '80px' },
-          { key: 'basePrice', label: 'Price', width: '100px' },
-          { key: 'status', label: 'Status', width: '90px' },
+          { key: 'basePrice', label: 'Price', width: '110px' },
+          { key: 'status', label: 'Status', width: '100px' },
         ]}
         renderActions={(row: any) => (
           <Actions

@@ -33,7 +33,7 @@ function DeleteIcon({ className }) {
  * Renders a <ul> with three action items that match the look / hover states
  * from your file (view/edit/delete).
  */
-export default function Actions({ onView, onEdit, onDelete, hideEdit = false }) {
+export default function Actions({ onView = () => { }, onEdit = () => { }, onDelete = () => { }, hideEdit = false }) {
   const variantBase =
     'inline-flex items-center justify-center w-8 h-8 rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 transition-all duration-150 ease-in-out hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-zinc-900'
 

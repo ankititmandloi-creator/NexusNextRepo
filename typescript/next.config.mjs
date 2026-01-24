@@ -11,11 +11,7 @@ const nextConfig = {
       fullUrl: true,
     },
   },
-  experimental: {
-    logging: {
-      level: 'verbose',
-    },
-  },
+
 }
 
 export default nextConfig

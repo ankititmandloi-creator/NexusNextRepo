@@ -5,11 +5,11 @@ import { Input } from '@/components/input'
 import Actions from '../common/components/Actions'
 import Header from '../common/components/Header.jsx'
 import CommonTable from '../common/components/Table'
-import { 
-  ViewAlert, 
-  EditAlert, 
-  DeleteAlert, 
-  AddAlert 
+import {
+  ViewAlert,
+  EditAlert,
+  DeleteAlert,
+  AddAlert
 } from '../common/components/Alert.jsx'
 
 import CommonPagination from '../common/components/Pagination.jsx'
@@ -71,25 +71,26 @@ export default function DistrictPage() {
   const handleAddClick = () => setActiveModal('add')
   const closeModal = () => { setActiveModal(null); setSelectedDistrict(null) }
 
- 
+
   const handleAddDistrict = (form) => {
     const newId = districts.length > 0 ? Math.max(...districts.map(d => d.id)) + 1 : 1
     const stateName = states.find(s => s.id == form.stateId)?.name
     setDistricts(prev => [...prev, { id: newId, stateId: Number(form.stateId), stateName, districtName: form.districtName }])
   }
 
-  
+
   const handleSaveEdit = (updated) => {
     setDistricts(prev =>
-       prev.map(d => d.id === selectedDistrict.id ? {
-         ...d, 
-         stateId: Number(updated.stateId),
-          stateName: states.find(s => s.id == updated.stateId)?.name, 
-          districtName: updated.districtName } 
+      prev.map(d => d.id === selectedDistrict.id ? {
+        ...d,
+        stateId: Number(updated.stateId),
+        stateName: states.find(s => s.id == updated.stateId)?.name,
+        districtName: updated.districtName
+      }
         : d))
   }
 
-  
+
 
   const handleConfirmDelete = () => {
     setDistricts(prev => prev.filter(d => d.id !== selectedDistrict.id))
@@ -98,44 +99,44 @@ export default function DistrictPage() {
   return (
     <div className="flex flex-col" style={{ height: 'calc(100vh - 110px)' }}>
 
-          {/* HEADER */}
-            <Header
-              title="districts"
-              subtitle="Manage all districts in the system"
-              addLabel="Add District"
-              onAdd={handleAddClick}
-              dropdownOptions={[
-                { label: 'Import from Excel' },
-                { label: 'Export to Excel' },
-                { label: 'Download Format' },
-              ]}
-            />
-      
-          {/* Table */}
-              <CommonTable
-              data={currentDistricts}
-              emptyMessage="No districts found. Click 'Add District' to create one."   
-              columns={[
-                { key: 'id', label: 'ID', width: 100 },
-                { key: 'stateName', label: 'State' },
-                { key: 'districtName', label: 'District Name' },
-              ]}
-              renderActions={(district) => (
-                <Actions
-                  onView={() => handleView(district)}
-                  onEdit={() => handleEdit(district)}
-                  onDelete={() => handleDelete(district)}
-                />
-              )}
-            />
-      
-        {/* PAGINATION */}
-        <CommonPagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          onPageChange={handlePageChange}
-        />
-        
+      {/* HEADER */}
+      <Header
+        title="districts"
+        subtitle="Manage all districts in the system"
+        addLabel="Add District"
+        onAdd={handleAddClick}
+        dropdownOptions={[
+          { label: 'Import from Excel' },
+          { label: 'Export to Excel' },
+          { label: 'Download Format' },
+        ]}
+      />
+
+      {/* Table */}
+      <CommonTable
+        data={currentDistricts}
+        emptyMessage="No districts found. Click 'Add District' to create one."
+        columns={[
+          { key: 'id', label: 'ID', width: 100 },
+          { key: 'stateName', label: 'State', flexible: true, align: 'left' },
+          { key: 'districtName', label: 'District Name', flexible: true, align: 'left' },
+        ]}
+        renderActions={(district) => (
+          <Actions
+            onView={() => handleView(district)}
+            onEdit={() => handleEdit(district)}
+            onDelete={() => handleDelete(district)}
+          />
+        )}
+      />
+
+      {/* PAGINATION */}
+      <CommonPagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPageChange={handlePageChange}
+      />
+
       {/* MODALS */}
       <AddAlert
         isOpen={activeModal === 'add'}
@@ -146,46 +147,46 @@ export default function DistrictPage() {
         onSave={handleAddDistrict}
       />
 
-        {selectedDistrict && (
-            <>
-              {/* VIEW */}
-              <ViewAlert
-                isOpen={activeModal === 'view'}
-                onClose={closeModal}
-                title="City Details"
-                fields={{
-                  ID: selectedDistrict.id,
-                  State: selectedDistrict.stateName,
-                  'District Name': selectedDistrict.districtName,
-                }}
-              />
-    
-              {/* EDIT */}
-              <EditAlert
-                isOpen={activeModal === 'edit'}
-                onClose={closeModal}
-                title="Edit City"
-                message={`Update district details below`}
-                fields={{
-                  stateId: selectedDistrict.stateId,
-                  districtName: selectedDistrict.districtName,
-                }}
-                dropdowns={{
-                  stateId: states,
-                }}
-                onSave={handleSaveEdit}
-              />
-    
-              {/* DELETE */}
-              <DeleteAlert
-                isOpen={activeModal === 'delete'}
-                onClose={closeModal}
-                title="Delete District?"
-                message={`Do you really want to delete ${selectedDistrict.districtName}?`}
-                onConfirm={handleConfirmDelete}
-              />
-            </>
-          )}  
+      {selectedDistrict && (
+        <>
+          {/* VIEW */}
+          <ViewAlert
+            isOpen={activeModal === 'view'}
+            onClose={closeModal}
+            title="City Details"
+            fields={{
+              ID: selectedDistrict.id,
+              State: selectedDistrict.stateName,
+              'District Name': selectedDistrict.districtName,
+            }}
+          />
+
+          {/* EDIT */}
+          <EditAlert
+            isOpen={activeModal === 'edit'}
+            onClose={closeModal}
+            title="Edit City"
+            message={`Update district details below`}
+            fields={{
+              stateId: selectedDistrict.stateId,
+              districtName: selectedDistrict.districtName,
+            }}
+            dropdowns={{
+              stateId: states,
+            }}
+            onSave={handleSaveEdit}
+          />
+
+          {/* DELETE */}
+          <DeleteAlert
+            isOpen={activeModal === 'delete'}
+            onClose={closeModal}
+            title="Delete District?"
+            message={`Do you really want to delete ${selectedDistrict.districtName}?`}
+            onConfirm={handleConfirmDelete}
+          />
+        </>
+      )}
     </div>
   )
 }

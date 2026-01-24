@@ -62,9 +62,9 @@ function GenerateCouponContent() {
       prev.map((coupon) =>
         coupon.id === selectedCoupon.id
           ? {
-              ...coupon,
-              quantity: editForm.quantity ? Number(editForm.quantity) : coupon.quantity,
-            }
+            ...coupon,
+            quantity: editForm.quantity ? Number(editForm.quantity) : coupon.quantity,
+          }
           : coupon
       )
     )
@@ -116,10 +116,10 @@ function GenerateCouponContent() {
         stickyColumns={true}
         columns={[
           { key: 'id', label: 'ID', width: '100px' },
-          { key: 'profile', label: 'Profile', width: '180px' },
-          { key: 'productType', label: 'Product Type', width: '150px' },
-          { key: 'product', label: 'Product', width: '150px' },
-          { key: 'category', label: 'Category', width: '130px' },
+          { key: 'profile', label: 'Profile', width: '180px', flexible: true, align: 'left' },
+          { key: 'productType', label: 'Product Type', width: '150px', flexible: true, align: 'left' },
+          { key: 'product', label: 'Product', width: '150px', flexible: true, align: 'left' },
+          { key: 'category', label: 'Category', width: '130px', align: 'left' },
           { key: 'quantity', label: 'Quantity', width: '110px' },
         ]}
         renderActions={(row: any) => (

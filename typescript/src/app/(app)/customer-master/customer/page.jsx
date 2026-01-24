@@ -116,10 +116,10 @@ function EditCustomerAlert({ isOpen, onClose, customer, customerTypes, onSave })
     if (!customer || !formData.customerName?.trim()) return
     setIsSubmitting(true)
     const customerTypeName = customerTypes.find(t => t.id === formData.customerTypeId)?.name || ''
-    setTimeout(() => { 
+    setTimeout(() => {
       onSave({ ...customer, ...formData, customerTypeName })
       setIsSubmitting(false)
-      onClose() 
+      onClose()
     }, 300)
   }
 
@@ -188,20 +188,20 @@ function AddCustomerAlert({ isOpen, onClose, customerTypes, onAdd }) {
     if (!formData.customerName?.trim() || !formData.customerTypeId) return
     setIsSubmitting(true)
     const customerTypeName = customerTypes.find(t => t.id === formData.customerTypeId)?.name || ''
-    setTimeout(() => { 
-      onAdd({ 
-        customerName: formData.customerName || '', 
-        customerCode: formData.customerCode || '', 
-        customerTypeId: formData.customerTypeId || 0, 
-        customerTypeName, 
-        mobile: formData.mobile || '', 
-        email: formData.email || '', 
-        address: formData.address || '', 
-        status: formData.status || 'Active' 
+    setTimeout(() => {
+      onAdd({
+        customerName: formData.customerName || '',
+        customerCode: formData.customerCode || '',
+        customerTypeId: formData.customerTypeId || 0,
+        customerTypeName,
+        mobile: formData.mobile || '',
+        email: formData.email || '',
+        address: formData.address || '',
+        status: formData.status || 'Active'
       })
       setIsSubmitting(false)
       setFormData({ status: 'Active' })
-      onClose() 
+      onClose()
     }, 300)
   }
 
@@ -341,13 +341,13 @@ export default function CustomerPage() {
         <div className="flex-1 overflow-x-auto overflow-y-hidden [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-zinc-300 [&::-webkit-scrollbar-thumb]:rounded-full dark:[&::-webkit-scrollbar-thumb]:bg-zinc-600">
           <div className="min-w-[900px] flex flex-col h-full">
             <div className="shrink-0 border-b border-zinc-950/10 dark:border-white/10 h-11 flex items-center bg-white dark:bg-zinc-900">
-              <div className="w-[80px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Code</div>
-              <div className="w-[180px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Name</div>
-              <div className="w-[120px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Type</div>
-              <div className="w-[120px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Mobile</div>
-              <div className="flex-1 px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Address</div>
-              <div className="w-[90px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Status</div>
-              <div className="w-[140px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Actions</div>
+              <div className="w-[10%] pl-6 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Code</div>
+              <div className="w-[20%] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Name</div>
+              <div className="w-[10%] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Type</div>
+              <div className="w-[15%] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Mobile</div>
+              <div className="w-[25%] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Address</div>
+              <div className="w-[10%] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Status</div>
+              <div className="w-[10%] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Actions</div>
             </div>
 
             <div className="flex-1 overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-zinc-300 [&::-webkit-scrollbar-thumb]:rounded-full dark:[&::-webkit-scrollbar-thumb]:bg-zinc-600">
@@ -356,15 +356,15 @@ export default function CustomerPage() {
               ) : (
                 currentCustomers.map((customer, index) => (
                   <div key={customer.id} className={`flex items-center py-4 border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${index === currentCustomers.length - 1 ? 'border-b-0' : ''}`}>
-                    <div className="w-[80px] px-4 text-sm text-zinc-500 dark:text-zinc-400 text-center">{customer.customerCode}</div>
-                    <div className="w-[180px] px-4 text-sm font-medium text-zinc-950 dark:text-white text-center truncate">{customer.customerName}</div>
-                    <div className="w-[120px] px-4 text-sm text-zinc-600 dark:text-zinc-400 text-center">{customer.customerTypeName}</div>
-                    <div className="w-[120px] px-4 text-sm text-zinc-600 dark:text-zinc-400 text-center tabular-nums">{customer.mobile}</div>
-                    <div className="flex-1 px-4 text-sm text-zinc-600 dark:text-zinc-400 text-center truncate">{customer.address}</div>
-                    <div className="w-[90px] px-4 text-center">
+                    <div className="w-[10%] pl-6 text-sm text-zinc-500 dark:text-zinc-400 text-left">{customer.customerCode}</div>
+                    <div className="w-[20%] px-4 text-sm font-medium text-zinc-950 dark:text-white text-left truncate">{customer.customerName}</div>
+                    <div className="w-[10%] px-4 text-sm text-zinc-600 dark:text-zinc-400 text-left">{customer.customerTypeName}</div>
+                    <div className="w-[15%] px-4 text-sm text-zinc-600 dark:text-zinc-400 text-left tabular-nums">{customer.mobile}</div>
+                    <div className="w-[25%] px-4 text-sm text-zinc-600 dark:text-zinc-400 text-left truncate">{customer.address}</div>
+                    <div className="w-[10%] px-4 text-center">
                       <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${customer.status === 'Active' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' : 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'}`}>{customer.status}</span>
                     </div>
-                    <div className="w-[140px] px-4 flex items-center justify-center gap-3">
+                    <div className="w-[10%] px-4 flex items-center justify-center gap-3">
                       <ActionButton variant="view" title="View" onClick={() => handleView(customer)}><EyeIcon className="w-4 h-4" /></ActionButton>
                       <ActionButton variant="edit" title="Edit" onClick={() => handleEdit(customer)}><PencilSquareIcon className="w-4 h-4" /></ActionButton>
                       <ActionButton variant="delete" title="Delete" onClick={() => handleDelete(customer)}><DeleteIcon className="w-4 h-4" /></ActionButton>

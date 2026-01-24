@@ -92,16 +92,16 @@ export default function RegionListPage({ params }: PageProps) {
 
     const updatedRegions = [...regions, newRegion]
     setRegions(updatedRegions)
-    
+
     // Update territory context
     const updatedTerritories = territories.map((t) =>
       t.id === territory.id
         ? {
-            ...t,
-            zones: t.zones.map((z) =>
-              z.id === zone.id ? { ...z, regions: updatedRegions } : z
-            ),
-          }
+          ...t,
+          zones: t.zones.map((z) =>
+            z.id === zone.id ? { ...z, regions: updatedRegions } : z
+          ),
+        }
         : t
     )
     updateTerritories(updatedTerritories)
@@ -113,26 +113,26 @@ export default function RegionListPage({ params }: PageProps) {
     const updatedRegions = regions.map((region) =>
       region.id === selectedRegion.id
         ? {
-            ...region,
-            name: form.regionName || region.name,
-            slug: slugifyLabel(form.regionName || region.name),
-            code: form.code || region.code,
-            description: form.description || region.description,
-            status: form.status || region.status,
-          }
+          ...region,
+          name: form.regionName || region.name,
+          slug: slugifyLabel(form.regionName || region.name),
+          code: form.code || region.code,
+          description: form.description || region.description,
+          status: form.status || region.status,
+        }
         : region
     )
     setRegions(updatedRegions)
-    
+
     // Update territory context
     const updatedTerritories = territories.map((t) =>
       t.id === territory.id
         ? {
-            ...t,
-            zones: t.zones.map((z) =>
-              z.id === zone.id ? { ...z, regions: updatedRegions } : z
-            ),
-          }
+          ...t,
+          zones: t.zones.map((z) =>
+            z.id === zone.id ? { ...z, regions: updatedRegions } : z
+          ),
+        }
         : t
     )
     updateTerritories(updatedTerritories)
@@ -140,19 +140,19 @@ export default function RegionListPage({ params }: PageProps) {
 
   const handleDelete = () => {
     if (!selectedRegion || !zone || !territory) return
-    
+
     const updatedRegions = regions.filter((region) => region.id !== selectedRegion.id)
     setRegions(updatedRegions)
-    
+
     // Update territory context
     const updatedTerritories = territories.map((t) =>
       t.id === territory.id
         ? {
-            ...t,
-            zones: t.zones.map((z) =>
-              z.id === zone.id ? { ...z, regions: updatedRegions } : z
-            ),
-          }
+          ...t,
+          zones: t.zones.map((z) =>
+            z.id === zone.id ? { ...z, regions: updatedRegions } : z
+          ),
+        }
         : t
     )
     updateTerritories(updatedTerritories)
@@ -212,8 +212,8 @@ export default function RegionListPage({ params }: PageProps) {
         stickyColumns={true}
         columns={[
           { key: 'id', label: 'ID', width: '100px' },
-          { key: 'zone', label: 'Zone', flexible: true },
-          { key: 'regionName', label: 'Region Name', flexible: true },
+          { key: 'zone', label: 'Zone', flexible: true, align: 'left', className: 'pl-20' },
+          { key: 'regionName', label: 'Region Name', flexible: true, align: 'left' },
           { key: 'status', label: 'Status', flexible: true },
         ]}
         renderActions={(row) => (

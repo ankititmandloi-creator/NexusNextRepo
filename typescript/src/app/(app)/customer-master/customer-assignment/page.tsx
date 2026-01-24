@@ -61,10 +61,10 @@ export default function CustomerAssignmentPage() {
       prev.map((assignment) =>
         assignment.id === selectedAssignment.id
           ? {
-              ...assignment,
-              customer: form.customer || assignment.customer,
-              parent: form.parent || assignment.parent,
-            }
+            ...assignment,
+            customer: form.customer || assignment.customer,
+            parent: form.parent || assignment.parent,
+          }
           : assignment
       )
     )
@@ -105,9 +105,9 @@ export default function CustomerAssignmentPage() {
         minWidth="900px"
         stickyColumns={true}
         columns={[
-          { key: 'id', label: 'ID', width: '120px' },
-          { key: 'customer', label: 'Customer', width: '300px' },
-          { key: 'parent', label: 'Parent', width: '300px' },
+          { key: 'id', label: 'ID', width: '10%' },
+          { key: 'customer', label: 'Customer', width: '40%', align: 'left' },
+          { key: 'parent', label: 'Parent', width: '40%', align: 'left' },
         ]}
         renderActions={(row: any) => (
           <Actions

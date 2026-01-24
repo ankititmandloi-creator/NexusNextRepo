@@ -138,11 +138,11 @@ export default function LeadContactsPage() {
         {/* Table Header - Fixed */}
         <div className="shrink-0 border-b border-zinc-950/10 dark:border-white/10 h-11 flex items-center bg-white dark:bg-zinc-900">
           <div className="w-[10%] pl-6 text-sm font-medium text-zinc-500 dark:text-zinc-400">ID</div>
-          <div className="w-[20%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Person Name</div>
-          <div className="w-[18%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Mobile Number</div>
-          <div className="w-[22%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Email Address</div>
-          <div className="w-[15%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Designation</div>
-          <div className="w-[15%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Contact Type</div>
+          <div className="w-[20%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Person Name</div>
+          <div className="w-[18%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Mobile Number</div>
+          <div className="w-[22%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Email Address</div>
+          <div className="w-[15%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Designation</div>
+          <div className="w-[15%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Contact Type</div>
         </div>
 
         {/* Scrollable Table Body */}
@@ -163,9 +163,8 @@ export default function LeadContactsPage() {
             currentContacts.map((contact, index) => (
               <div
                 key={contact.id}
-                className={`flex items-center py-[1.1rem] border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${
-                  index === currentContacts.length - 1 ? 'border-b-0' : ''
-                }`}
+                className={`flex items-center py-[1.1rem] border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${index === currentContacts.length - 1 ? 'border-b-0' : ''
+                  }`}
               >
                 <div className="w-[10%] pl-6 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums">
                   {contact.id}

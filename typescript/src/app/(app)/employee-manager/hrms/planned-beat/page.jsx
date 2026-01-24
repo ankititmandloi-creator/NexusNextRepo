@@ -317,15 +317,15 @@ export default function PlannedBeatPage() {
       prev.map(beat =>
         beat.id === selectedBeat.id
           ? {
-              ...beat,
-              travelDate: form.travelDate,
-              employeeId: Number(form.employeeId),
-              employeeName,
-              approveById: Number(form.approveById),
-              approveByName,
-              approveDate: form.status === 'Approved' && !beat.approveDate ? new Date().toISOString().split('T')[0] : beat.approveDate,
-              status: form.status,
-            }
+            ...beat,
+            travelDate: form.travelDate,
+            employeeId: Number(form.employeeId),
+            employeeName,
+            approveById: Number(form.approveById),
+            approveByName,
+            approveDate: form.status === 'Approved' && !beat.approveDate ? new Date().toISOString().split('T')[0] : beat.approveDate,
+            status: form.status,
+          }
           : beat
       )
     )
@@ -378,15 +378,15 @@ export default function PlannedBeatPage() {
       <CommonTable
         data={currentBeats.map(beat => ({
           id: beat.id,
-          travelDate: new Date(beat.travelDate).toLocaleDateString('en-US', { 
-            month: 'short', 
+          travelDate: new Date(beat.travelDate).toLocaleDateString('en-US', {
+            month: 'short',
             day: 'numeric',
             year: 'numeric'
           }),
           employee: beat.employeeName,
           approveBy: beat.approveByName,
-          approveDate: beat.approveDate ? new Date(beat.approveDate).toLocaleDateString('en-US', { 
-            month: 'short', 
+          approveDate: beat.approveDate ? new Date(beat.approveDate).toLocaleDateString('en-US', {
+            month: 'short',
             day: 'numeric',
             year: 'numeric'
           }) : '-',
@@ -411,8 +411,8 @@ export default function PlannedBeatPage() {
         columns={[
           { key: 'id', label: 'ID', width: '80px' },
           { key: 'travelDate', label: 'Travel Date', width: '140px' },
-          { key: 'employee', label: 'Employee', width: '180px' },
-          { key: 'approveBy', label: 'Approve By', width: '180px' },
+          { key: 'employee', label: 'Employee', width: '180px', flexible: true, align: 'left' },
+          { key: 'approveBy', label: 'Approve By', width: '180px', flexible: true, align: 'left' },
           { key: 'approveDate', label: 'Approve Date', width: '140px' },
           { key: 'status', label: 'Status', width: '130px' },
           { key: 'activity', label: 'Activity', width: '150px' },
@@ -586,8 +586,8 @@ export default function PlannedBeatPage() {
                 <div>
                   <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">Travel Date</p>
                   <p className="text-sm text-zinc-900 dark:text-zinc-100">
-                    {new Date(selectedBeat.travelDate).toLocaleDateString('en-US', { 
-                      month: 'short', 
+                    {new Date(selectedBeat.travelDate).toLocaleDateString('en-US', {
+                      month: 'short',
                       day: 'numeric',
                       year: 'numeric'
                     })}
@@ -604,8 +604,8 @@ export default function PlannedBeatPage() {
                 <div>
                   <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">Approve Date</p>
                   <p className="text-sm text-zinc-900 dark:text-zinc-100">
-                    {selectedBeat.approveDate ? new Date(selectedBeat.approveDate).toLocaleDateString('en-US', { 
-                      month: 'short', 
+                    {selectedBeat.approveDate ? new Date(selectedBeat.approveDate).toLocaleDateString('en-US', {
+                      month: 'short',
                       day: 'numeric',
                       year: 'numeric'
                     }) : '-'}
@@ -862,7 +862,7 @@ export default function PlannedBeatPage() {
           <AlertTitle>Delete Planned Beat</AlertTitle>
           <AlertDescription>
             Are you sure you want to delete the planned beat for <strong>{selectedBeat.employeeName}</strong> on{' '}
-            <strong>{new Date(selectedBeat.travelDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</strong>? 
+            <strong>{new Date(selectedBeat.travelDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</strong>?
             This action cannot be undone.
           </AlertDescription>
           <AlertActions>

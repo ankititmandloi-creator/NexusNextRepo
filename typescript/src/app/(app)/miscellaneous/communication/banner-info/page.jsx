@@ -88,15 +88,15 @@ export default function BannerInfoPage() {
       <div className="flex flex-1 flex-col rounded-lg border border-zinc-950/10 dark:border-white/10 overflow-hidden min-h-0">
         {/* Table Header - Fixed */}
         <div className="shrink-0 border-b border-zinc-950/10 dark:border-white/10 h-11 flex items-center bg-white dark:bg-zinc-900">
-          <div className="w-[8%] pl-6 text-sm font-medium text-zinc-500 dark:text-zinc-400">ID</div>
-          <div className="w-[15%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Banner Title</div>
-          <div className="w-[8%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Language</div>
-          <div className="w-[12%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Banner Type</div>
-          <div className="w-[12%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Banner Link</div>
-          <div className="w-[10%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Attachment</div>
-          <div className="w-[15%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Customer Type</div>
-          <div className="w-[12%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Employee</div>
-          <div className="w-[8%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Actions</div>
+          <div className="w-[100px] pl-6 text-sm font-medium text-zinc-500 dark:text-zinc-400">ID</div>
+          <div className="flex-1 text-sm font-medium text-zinc-500 dark:text-zinc-400">Banner Title</div>
+          <div className="w-[100px] text-sm font-medium text-zinc-500 dark:text-zinc-400">Language</div>
+          <div className="w-[140px] text-sm font-medium text-zinc-500 dark:text-zinc-400">Banner Type</div>
+          <div className="w-[120px] text-sm font-medium text-zinc-500 dark:text-zinc-400">Banner Link</div>
+          <div className="w-[120px] text-sm font-medium text-zinc-500 dark:text-zinc-400">Attachment</div>
+          <div className="w-[160px] text-sm font-medium text-zinc-500 dark:text-zinc-400">Customer Type</div>
+          <div className="w-[160px] text-sm font-medium text-zinc-500 dark:text-zinc-400">Employee</div>
+          <div className="w-[160px] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Actions</div>
         </div>
 
         {/* Scrollable Table Body */}
@@ -110,52 +110,51 @@ export default function BannerInfoPage() {
           dark:[&::-webkit-scrollbar-thumb]:bg-zinc-600"
         >
           {banners.length === 0 ? (
-              <div className="flex items-center justify-center py-12 text-zinc-500 dark:text-zinc-400">
-                No banners found. Click "Add Banner" to create one.
-              </div>
-            ) : (
-              currentBanners.map((banner, index) => (
-                <div
-                  key={banner.id}
-                  className={`flex items-center py-[1.1rem] border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${
-                    index === currentBanners.length - 1 ? 'border-b-0' : ''
+            <div className="flex items-center justify-center py-12 text-zinc-500 dark:text-zinc-400">
+              No banners found. Click "Add Banner" to create one.
+            </div>
+          ) : (
+            currentBanners.map((banner, index) => (
+              <div
+                key={banner.id}
+                className={`flex items-center py-[1.1rem] border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${index === currentBanners.length - 1 ? 'border-b-0' : ''
                   }`}
-                >
-                  <div className="w-[8%] pl-6 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums">{banner.id}</div>
-                  <div className="w-[15%] text-sm font-medium text-zinc-950 dark:text-white truncate pr-4">
-                    {banner.bannerTitle}
-                  </div>
-                  <div className="w-[8%] text-sm text-zinc-600 dark:text-zinc-300">{banner.language}</div>
-                  <div className="w-[12%] text-sm text-zinc-600 dark:text-zinc-300 truncate pr-4">{banner.bannerType}</div>
-                  <div className="w-[12%] text-sm text-zinc-600 dark:text-zinc-300 truncate pr-4">
-                    {banner.bannerLink ? (
-                      <a
-                        href={banner.bannerLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-blue-600 dark:text-blue-400 hover:underline"
-                      >
-                        Link
-                      </a>
-                    ) : (
-                      '-'
-                    )}
-                  </div>
-                  <div className="w-[10%] text-sm text-zinc-600 dark:text-zinc-300 truncate pr-4">
-                    {banner.bannerAttachment}
-                  </div>
-                  <div className="w-[15%] text-sm text-zinc-600 dark:text-zinc-300 truncate pr-4">
-                    {banner.customerType.join(' ')}
-                  </div>
-                  <div className="w-[12%] text-sm text-zinc-600 dark:text-zinc-300 truncate pr-4">
-                    {banner.employeeDesignation.length > 0 ? banner.employeeDesignation.join(' ') : '-'}
-                  </div>
-                  <div className="w-[160px] px-4 flex items-center justify-center">
-                    <Actions onView={() => handleView(banner)} onEdit={() => handleEdit(banner)} onDelete={() => handleDelete(banner)} />
-                  </div>
+              >
+                <div className="w-[100px] pl-6 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums">{banner.id}</div>
+                <div className="flex-1 text-sm font-medium text-zinc-950 dark:text-white truncate pr-4">
+                  {banner.bannerTitle}
                 </div>
-              ))
-            )}
+                <div className="w-[100px] text-sm text-zinc-600 dark:text-zinc-300">{banner.language}</div>
+                <div className="w-[140px] text-sm text-zinc-600 dark:text-zinc-300 truncate pr-4">{banner.bannerType}</div>
+                <div className="w-[120px] text-sm text-zinc-600 dark:text-zinc-300 truncate pr-4">
+                  {banner.bannerLink ? (
+                    <a
+                      href={banner.bannerLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-600 dark:text-blue-400 hover:underline"
+                    >
+                      Link
+                    </a>
+                  ) : (
+                    '-'
+                  )}
+                </div>
+                <div className="w-[120px] text-sm text-zinc-600 dark:text-zinc-300 truncate pr-4">
+                  {banner.bannerAttachment}
+                </div>
+                <div className="w-[160px] text-sm text-zinc-600 dark:text-zinc-300 truncate pr-4">
+                  {banner.customerType.join(' ')}
+                </div>
+                <div className="w-[160px] text-sm text-zinc-600 dark:text-zinc-300 truncate pr-4">
+                  {banner.employeeDesignation.length > 0 ? banner.employeeDesignation.join(' ') : '-'}
+                </div>
+                <div className="w-[160px] px-4 flex items-center justify-center">
+                  <Actions onView={() => handleView(banner)} onEdit={() => handleEdit(banner)} onDelete={() => handleDelete(banner)} />
+                </div>
+              </div>
+            ))
+          )}
         </div>
 
         {/* Pagination Footer */}

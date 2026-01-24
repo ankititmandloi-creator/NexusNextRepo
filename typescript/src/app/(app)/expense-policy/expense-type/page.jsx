@@ -6,11 +6,11 @@ import Actions from '../../basic-master/address-master/common/components/Actions
 import Header from '../../basic-master/address-master/common/components/Header.jsx'
 import CommonPagination from '../../basic-master/address-master/common/components/Pagination.jsx'
 import CommonTable from '../../basic-master/address-master/common/components/Table.jsx'
-import { 
-  ViewAlert, 
-  EditAlert, 
-  DeleteAlert, 
-  AddAlert 
+import {
+  ViewAlert,
+  EditAlert,
+  DeleteAlert,
+  AddAlert
 } from '../../basic-master/address-master/common/components/Alert.jsx'
 
 // ============================================================================
@@ -210,13 +210,13 @@ export default function ExpenseTypePage() {
       prev.map(expenseType =>
         expenseType.id === selectedExpenseType.id
           ? {
-              ...expenseType,
-              expenseTitle: form.expenseTitle,
-              usageType: form.usageType,
-              isLocal: form.isLocal === 'true',
-              expenseCode: form.expenseCode,
-              shortDescription: form.shortDescription,
-            }
+            ...expenseType,
+            expenseTitle: form.expenseTitle,
+            usageType: form.usageType,
+            isLocal: form.isLocal === 'true',
+            expenseCode: form.expenseCode,
+            shortDescription: form.shortDescription,
+          }
           : expenseType
       )
     )
@@ -263,11 +263,10 @@ export default function ExpenseTypePage() {
           expenseTitle: expenseType.expenseTitle,
           usageType: expenseType.usageType,
           isLocal: (
-            <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${
-              expenseType.isLocal 
-                ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' 
+            <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${expenseType.isLocal
+                ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
                 : 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400'
-            }`}>
+              }`}>
               {expenseType.isLocal ? 'Local' : 'Non-Local'}
             </span>
           ),
@@ -280,11 +279,11 @@ export default function ExpenseTypePage() {
         stickyColumns={true}
         columns={[
           { key: 'id', label: 'ID', width: '80px' },
-          { key: 'expenseTitle', label: 'Expense Title', width: '200px' },
-          { key: 'usageType', label: 'Usage Type', width: '180px' },
+          { key: 'expenseTitle', label: 'Expense Title', width: '200px', align: 'left' },
+          { key: 'usageType', label: 'Usage Type', width: '180px', align: 'left' },
           { key: 'isLocal', label: 'Is Local?', width: '130px' },
-          { key: 'expenseCode', label: 'Expense Code', width: '150px' },
-          { key: 'shortDescription', label: 'Short Description', width: '300px' },
+          { key: 'expenseCode', label: 'Expense Code', width: '150px', align: 'left' },
+          { key: 'shortDescription', label: 'Short Description', width: '300px', align: 'left' },
         ]}
         renderActions={(row) => (
           <Actions

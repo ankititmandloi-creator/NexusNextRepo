@@ -119,9 +119,9 @@ export default function CouponProfilePage() {
       prev.map((profile) =>
         profile.id === selectedProfile.id
           ? {
-              ...profile,
-              couponProfileName: editForm.couponProfileName || profile.couponProfileName,
-            }
+            ...profile,
+            couponProfileName: editForm.couponProfileName || profile.couponProfileName,
+          }
           : profile
       )
     )
@@ -182,12 +182,12 @@ export default function CouponProfilePage() {
         actionColumnWidth="150px"
         columns={[
           { key: 'id', label: 'ID', width: '120px' },
-          { key: 'couponProfileName', label: 'Coupon Profile Name', width: '220px' },
-          { key: 'couponPattern', label: 'Coupon Pattern', width: '160px' },
+          { key: 'couponProfileName', label: 'Coupon Profile Name', width: '220px', flexible: true, align: 'left' },
+          { key: 'couponPattern', label: 'Coupon Pattern', width: '160px', align: 'left' },
           { key: 'couponLength', label: 'Coupon Length', width: '140px' },
-          { key: 'excludingCharacter', label: 'Excluding Character', width: '180px' },
-          { key: 'customerTypeRequired', label: 'Customer Type Required', width: '200px' },
-          { key: 'customerType', label: 'Customer Type', width: '160px' },
+          { key: 'excludingCharacter', label: 'Excluding Character', width: '180px', align: 'left' },
+          { key: 'customerTypeRequired', label: 'Customer Type Required', width: '200px', align: 'left' },
+          { key: 'customerType', label: 'Customer Type', width: '160px', align: 'left' },
           { key: 'status', label: 'Status', width: '120px' },
           { key: 'activity', label: 'Activity', width: '180px' },
         ]}

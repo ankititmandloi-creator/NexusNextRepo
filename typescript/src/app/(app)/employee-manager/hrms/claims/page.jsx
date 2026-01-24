@@ -287,7 +287,7 @@ export default function ClaimListPage() {
     const travelPlan = travelPlans.find(t => t.id == formData.get('travelPlanId'))?.destination
 
     const expenseProofFile = formData.get('expenseProof')
-    
+
     setClaims(prev => [...prev, {
       id: newId,
       expenseType: formData.get('expenseType'),
@@ -314,18 +314,18 @@ export default function ClaimListPage() {
       prev.map(claim =>
         claim.id === selectedClaim.id
           ? {
-              ...claim,
-              expenseType: formData.get('expenseType'),
-              travelPlanId: Number(formData.get('travelPlanId')),
-              travelPlan,
-              expenseProof: expenseProofFile || claim.expenseProof,
-              expenseAmount: Number(formData.get('expenseAmount')),
-              expenseStatus: formData.get('expenseStatus'),
-              employeeId: Number(formData.get('employeeId')),
-              employeeName,
-              expenseDate: formData.get('expenseDate'),
-              expenseRemark: formData.get('expenseRemark'),
-            }
+            ...claim,
+            expenseType: formData.get('expenseType'),
+            travelPlanId: Number(formData.get('travelPlanId')),
+            travelPlan,
+            expenseProof: expenseProofFile || claim.expenseProof,
+            expenseAmount: Number(formData.get('expenseAmount')),
+            expenseStatus: formData.get('expenseStatus'),
+            employeeId: Number(formData.get('employeeId')),
+            employeeName,
+            expenseDate: formData.get('expenseDate'),
+            expenseRemark: formData.get('expenseRemark'),
+          }
           : claim
       )
     )
@@ -386,9 +386,9 @@ export default function ClaimListPage() {
           expenseType: claim.expenseType,
           travelPlan: claim.travelPlan,
           expenseProof: (
-            <img 
-              src={claim.expenseProof} 
-              alt="Expense Proof" 
+            <img
+              src={claim.expenseProof}
+              alt="Expense Proof"
               className="w-10 h-10 rounded object-cover mx-auto cursor-pointer hover:scale-110 transition-transform"
               onClick={() => {
                 setSelectedClaim(claim)
@@ -410,12 +410,12 @@ export default function ClaimListPage() {
         stickyColumns={true}
         columns={[
           { key: 'id', label: 'ID', width: '80px' },
-          { key: 'expenseType', label: 'Expense Type', width: '180px' },
-          { key: 'travelPlan', label: 'Travel Plan', width: '200px' },
+          { key: 'expenseType', label: 'Expense Type', width: '180px', align: 'left' },
+          { key: 'travelPlan', label: 'Travel Plan', width: '200px', flexible: true, align: 'left' },
           { key: 'expenseProof', label: 'Expense Proof', width: '140px' },
           { key: 'expenseAmount', label: 'Expense Amount', width: '150px' },
           { key: 'expenseStatus', label: 'Expense Status', width: '140px' },
-          { key: 'employee', label: 'Employee', width: '180px' },
+          { key: 'employee', label: 'Employee', width: '180px', flexible: true, align: 'left' },
         ]}
         renderActions={(row) => (
           <Actions
@@ -443,9 +443,9 @@ export default function ClaimListPage() {
           <AlertDescription>{selectedClaim.employeeName} - {selectedClaim.expenseType}</AlertDescription>
           <AlertBody>
             <div className="flex justify-center">
-              <img 
-                src={selectedClaim.expenseProof} 
-                alt="Expense Proof" 
+              <img
+                src={selectedClaim.expenseProof}
+                alt="Expense Proof"
                 className="max-w-full max-h-96 rounded-lg border border-zinc-300 dark:border-zinc-600"
               />
             </div>
@@ -476,8 +476,8 @@ export default function ClaimListPage() {
                 <div>
                   <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">Expense Date</p>
                   <p className="text-sm text-zinc-900 dark:text-zinc-100">
-                    {new Date(selectedClaim.expenseDate).toLocaleDateString('en-US', { 
-                      month: 'short', 
+                    {new Date(selectedClaim.expenseDate).toLocaleDateString('en-US', {
+                      month: 'short',
                       day: 'numeric',
                       year: 'numeric'
                     })}
@@ -507,9 +507,9 @@ export default function ClaimListPage() {
                 </div>
                 <div className="col-span-2">
                   <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">Expense Proof</p>
-                  <img 
-                    src={selectedClaim.expenseProof} 
-                    alt="Expense Proof" 
+                  <img
+                    src={selectedClaim.expenseProof}
+                    alt="Expense Proof"
                     className="mt-2 max-w-xs max-h-48 rounded-lg border border-zinc-300 dark:border-zinc-600"
                   />
                 </div>
@@ -825,9 +825,9 @@ export default function ClaimListPage() {
                   <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">
                     Current Expense Proof
                   </label>
-                  <img 
-                    src={selectedClaim.expenseProof} 
-                    alt="Current Expense Proof" 
+                  <img
+                    src={selectedClaim.expenseProof}
+                    alt="Current Expense Proof"
                     className="max-w-xs max-h-32 rounded-lg border border-zinc-300 dark:border-zinc-600"
                   />
                 </div>
@@ -882,7 +882,7 @@ export default function ClaimListPage() {
         <Alert open={true} onClose={closeModal}>
           <AlertTitle>Delete Claim</AlertTitle>
           <AlertDescription>
-            Are you sure you want to delete the claim for <strong>{selectedClaim.employeeName}</strong> - <strong>{selectedClaim.expenseType}</strong>? 
+            Are you sure you want to delete the claim for <strong>{selectedClaim.employeeName}</strong> - <strong>{selectedClaim.expenseType}</strong>?
             This action cannot be undone.
           </AlertDescription>
           <AlertActions>

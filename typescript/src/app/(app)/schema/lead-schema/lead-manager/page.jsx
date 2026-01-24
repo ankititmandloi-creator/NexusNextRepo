@@ -300,15 +300,15 @@ export default function LeadManagerPage() {
             {/* Table Header - Sticky */}
             <div className="sticky top-0 z-10 border-b border-zinc-950/10 dark:border-white/10 h-11 flex items-center bg-white dark:bg-zinc-900">
               <div className="w-[5%] pl-6 text-sm font-medium text-zinc-500 dark:text-zinc-400">ID</div>
-              <div className="w-[8%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Lead Title</div>
-              <div className="w-[8%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Lead ID</div>
+              <div className="w-[8%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Lead Title</div>
+              <div className="w-[8%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Lead ID</div>
               <div className="w-[7%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Lead Date</div>
-              <div className="w-[9%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Description</div>
-              <div className="w-[7%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Type</div>
-              <div className="w-[7%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Priority</div>
-              <div className="w-[6%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Source</div>
+              <div className="w-[9%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Description</div>
+              <div className="w-[7%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Type</div>
+              <div className="w-[7%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Priority</div>
+              <div className="w-[6%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Source</div>
               <div className="w-[7%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Status</div>
-              <div className="w-[6%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Scope</div>
+              <div className="w-[6%] text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Scope</div>
               <div className="w-[7%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Estimate</div>
               <div className="w-[8%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Delivery</div>
               <div className="w-[7%] text-sm font-medium text-zinc-500 dark:text-zinc-400">Followup</div>
@@ -326,9 +326,8 @@ export default function LeadManagerPage() {
                 currentLeads.map((lead, index) => (
                   <div
                     key={lead.id}
-                    className={`flex items-center py-[1.1rem] border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${
-                      index === currentLeads.length - 1 ? 'border-b-0' : ''
-                    }`}
+                    className={`flex items-center py-[1.1rem] border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${index === currentLeads.length - 1 ? 'border-b-0' : ''
+                      }`}
                   >
                     <div className="w-[5%] pl-6 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums">
                       {lead.id}

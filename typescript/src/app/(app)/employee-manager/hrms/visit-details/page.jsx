@@ -286,17 +286,17 @@ export default function VisitDetailsPage() {
       prev.map(visit =>
         visit.id === selectedVisit.id
           ? {
-              ...visit,
-              employeeId: updatedData.employeeId,
-              employeeName: employee?.name || visit.employeeName,
-              customerId: updatedData.customerId,
-              customerName: customer?.name || visit.customerName,
-              customerMobile: customer?.mobile || visit.customerMobile,
-              checkinTime: updatedData.checkinTime,
-              checkinAddress: updatedData.checkinAddress,
-              checkoutTime: updatedData.checkoutTime,
-              checkoutAddress: updatedData.checkoutAddress,
-            }
+            ...visit,
+            employeeId: updatedData.employeeId,
+            employeeName: employee?.name || visit.employeeName,
+            customerId: updatedData.customerId,
+            customerName: customer?.name || visit.customerName,
+            customerMobile: customer?.mobile || visit.customerMobile,
+            checkinTime: updatedData.checkinTime,
+            checkinAddress: updatedData.checkinAddress,
+            checkoutTime: updatedData.checkoutTime,
+            checkoutAddress: updatedData.checkoutAddress,
+          }
           : visit
       )
     )
@@ -341,18 +341,18 @@ export default function VisitDetailsPage() {
           employeeId: `${visit.employeeName} (${employees.find(e => e.id === visit.employeeId)?.code || ''})`,
           customerId: visit.customerName,
           customerMobile: visit.customerMobile,
-          checkinTime: new Date(visit.checkinTime).toLocaleString('en-US', { 
-            month: 'short', 
-            day: 'numeric', 
-            hour: '2-digit', 
-            minute: '2-digit' 
+          checkinTime: new Date(visit.checkinTime).toLocaleString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
           }),
           checkinAddress: visit.checkinAddress,
-          checkoutTime: visit.checkoutTime ? new Date(visit.checkoutTime).toLocaleString('en-US', { 
-            month: 'short', 
-            day: 'numeric', 
-            hour: '2-digit', 
-            minute: '2-digit' 
+          checkoutTime: visit.checkoutTime ? new Date(visit.checkoutTime).toLocaleString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
           }) : '-',
           checkoutAddress: visit.checkoutAddress || '-',
           raw: visit,
@@ -362,13 +362,13 @@ export default function VisitDetailsPage() {
         stickyColumns={true}
         columns={[
           { key: 'id', label: 'ID', width: '80px' },
-          { key: 'employeeId', label: 'Employee ID', width: '180px' },
-          { key: 'customerId', label: 'Customer ID', width: '180px' },
-          { key: 'customerMobile', label: 'Customer Mobile', width: '150px' },
+          { key: 'employeeId', label: 'Employee ID', width: '180px', flexible: true, align: 'left' },
+          { key: 'customerId', label: 'Customer ID', width: '180px', flexible: true, align: 'left' },
+          { key: 'customerMobile', label: 'Customer Mobile', width: '180px' },
           { key: 'checkinTime', label: 'Visit Checkin Time', width: '160px' },
-          { key: 'checkinAddress', label: 'Checkin Address', width: '220px' },
+          { key: 'checkinAddress', label: 'Checkin Address', width: '300px', flexible: true, align: 'left' },
           { key: 'checkoutTime', label: 'Checkout Time', width: '160px' },
-          { key: 'checkoutAddress', label: 'Checkout Address', width: '220px' },
+          { key: 'checkoutAddress', label: 'Checkout Address', width: '300px', flexible: true, align: 'left' },
         ]}
         renderActions={(row) => (
           <Actions
@@ -408,7 +408,7 @@ export default function VisitDetailsPage() {
               [&::-webkit-scrollbar-thumb]:bg-zinc-300
               dark:[&::-webkit-scrollbar-thumb]:bg-zinc-600
               [&::-webkit-scrollbar-thumb]:rounded-full">
-              
+
               {/* Row 1: Employee and Customer */}
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
@@ -417,7 +417,7 @@ export default function VisitDetailsPage() {
                   </label>
                   <select
                     value={addForm.employeeId}
-                    onChange={(e) => setAddForm({...addForm, employeeId: e.target.value})}
+                    onChange={(e) => setAddForm({ ...addForm, employeeId: e.target.value })}
                     className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                   >
                     <option value="">Select Employee</option>
@@ -435,7 +435,7 @@ export default function VisitDetailsPage() {
                   </label>
                   <select
                     value={addForm.customerId}
-                    onChange={(e) => setAddForm({...addForm, customerId: e.target.value})}
+                    onChange={(e) => setAddForm({ ...addForm, customerId: e.target.value })}
                     className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                   >
                     <option value="">Select Customer</option>
@@ -451,7 +451,7 @@ export default function VisitDetailsPage() {
               {/* Check In Section */}
               <div className="pt-2 border-t border-zinc-200 dark:border-zinc-700">
                 <h4 className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 mb-3">Check In Details</h4>
-                
+
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
@@ -460,7 +460,7 @@ export default function VisitDetailsPage() {
                     <input
                       type="datetime-local"
                       value={addForm.checkinTime}
-                      onChange={(e) => setAddForm({...addForm, checkinTime: e.target.value})}
+                      onChange={(e) => setAddForm({ ...addForm, checkinTime: e.target.value })}
                       className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                     />
                   </div>
@@ -473,7 +473,7 @@ export default function VisitDetailsPage() {
                       type="text"
                       placeholder="e.g., 123 Business Park, Mumbai"
                       value={addForm.checkinAddress}
-                      onChange={(e) => setAddForm({...addForm, checkinAddress: e.target.value})}
+                      onChange={(e) => setAddForm({ ...addForm, checkinAddress: e.target.value })}
                       className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                     />
                   </div>
@@ -483,7 +483,7 @@ export default function VisitDetailsPage() {
               {/* Check Out Section */}
               <div className="pt-2 border-t border-zinc-200 dark:border-zinc-700">
                 <h4 className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 mb-3">Check Out Details</h4>
-                
+
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
@@ -492,7 +492,7 @@ export default function VisitDetailsPage() {
                     <input
                       type="datetime-local"
                       value={addForm.checkoutTime}
-                      onChange={(e) => setAddForm({...addForm, checkoutTime: e.target.value})}
+                      onChange={(e) => setAddForm({ ...addForm, checkoutTime: e.target.value })}
                       className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                     />
                   </div>
@@ -505,7 +505,7 @@ export default function VisitDetailsPage() {
                       type="text"
                       placeholder="e.g., 123 Business Park, Mumbai"
                       value={addForm.checkoutAddress}
-                      onChange={(e) => setAddForm({...addForm, checkoutAddress: e.target.value})}
+                      onChange={(e) => setAddForm({ ...addForm, checkoutAddress: e.target.value })}
                       className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                     />
                   </div>
@@ -591,7 +591,7 @@ export default function VisitDetailsPage() {
                   [&::-webkit-scrollbar-thumb]:bg-zinc-300
                   dark:[&::-webkit-scrollbar-thumb]:bg-zinc-600
                   [&::-webkit-scrollbar-thumb]:rounded-full">
-                  
+
                   {/* Row 1: Employee and Customer */}
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-1.5">
@@ -600,7 +600,7 @@ export default function VisitDetailsPage() {
                       </label>
                       <select
                         value={selectedVisit.employeeId}
-                        onChange={(e) => setSelectedVisit({...selectedVisit, employeeId: Number(e.target.value), employeeName: employees.find(emp => emp.id == e.target.value)?.name || selectedVisit.employeeName})}
+                        onChange={(e) => setSelectedVisit({ ...selectedVisit, employeeId: Number(e.target.value), employeeName: employees.find(emp => emp.id == e.target.value)?.name || selectedVisit.employeeName })}
                         className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                       >
                         <option value="">Select Employee</option>
@@ -621,8 +621,8 @@ export default function VisitDetailsPage() {
                         onChange={(e) => {
                           const customer = customers.find(c => c.id == e.target.value)
                           setSelectedVisit({
-                            ...selectedVisit, 
-                            customerId: Number(e.target.value), 
+                            ...selectedVisit,
+                            customerId: Number(e.target.value),
                             customerName: customer?.name || selectedVisit.customerName,
                             customerMobile: customer?.mobile || selectedVisit.customerMobile
                           })
@@ -642,7 +642,7 @@ export default function VisitDetailsPage() {
                   {/* Check In Section */}
                   <div className="pt-2 border-t border-zinc-200 dark:border-zinc-700">
                     <h4 className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 mb-3">Check In Details</h4>
-                    
+
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-1.5">
                         <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
@@ -651,7 +651,7 @@ export default function VisitDetailsPage() {
                         <input
                           type="datetime-local"
                           value={selectedVisit.checkinTime.replace(' ', 'T').substring(0, 16)}
-                          onChange={(e) => setSelectedVisit({...selectedVisit, checkinTime: e.target.value.replace('T', ' ') + ':00'})}
+                          onChange={(e) => setSelectedVisit({ ...selectedVisit, checkinTime: e.target.value.replace('T', ' ') + ':00' })}
                           className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                         />
                       </div>
@@ -664,7 +664,7 @@ export default function VisitDetailsPage() {
                           type="text"
                           placeholder="e.g., 123 Business Park, Mumbai"
                           value={selectedVisit.checkinAddress}
-                          onChange={(e) => setSelectedVisit({...selectedVisit, checkinAddress: e.target.value})}
+                          onChange={(e) => setSelectedVisit({ ...selectedVisit, checkinAddress: e.target.value })}
                           className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                         />
                       </div>
@@ -674,7 +674,7 @@ export default function VisitDetailsPage() {
                   {/* Check Out Section */}
                   <div className="pt-2 border-t border-zinc-200 dark:border-zinc-700">
                     <h4 className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 mb-3">Check Out Details</h4>
-                    
+
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-1.5">
                         <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
@@ -683,7 +683,7 @@ export default function VisitDetailsPage() {
                         <input
                           type="datetime-local"
                           value={selectedVisit.checkoutTime ? selectedVisit.checkoutTime.replace(' ', 'T').substring(0, 16) : ''}
-                          onChange={(e) => setSelectedVisit({...selectedVisit, checkoutTime: e.target.value ? e.target.value.replace('T', ' ') + ':00' : ''})}
+                          onChange={(e) => setSelectedVisit({ ...selectedVisit, checkoutTime: e.target.value ? e.target.value.replace('T', ' ') + ':00' : '' })}
                           className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                         />
                       </div>
@@ -696,7 +696,7 @@ export default function VisitDetailsPage() {
                           type="text"
                           placeholder="e.g., 123 Business Park, Mumbai"
                           value={selectedVisit.checkoutAddress || ''}
-                          onChange={(e) => setSelectedVisit({...selectedVisit, checkoutAddress: e.target.value})}
+                          onChange={(e) => setSelectedVisit({ ...selectedVisit, checkoutAddress: e.target.value })}
                           className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                         />
                       </div>

@@ -7,11 +7,11 @@ import Actions from '../../../../../basic-master/address-master/common/component
 import Header from '../../../../../basic-master/address-master/common/components/Header.jsx'
 import CommonPagination from '../../../../../basic-master/address-master/common/components/Pagination.jsx'
 import CommonTable from '../../../../../basic-master/address-master/common/components/Table.jsx'
-import { 
-  ViewAlert, 
-  EditAlert, 
-  DeleteAlert, 
-  AddAlert 
+import {
+  ViewAlert,
+  EditAlert,
+  DeleteAlert,
+  AddAlert
 } from '../../../../../basic-master/address-master/common/components/Alert.jsx'
 
 // ============================================================================
@@ -192,12 +192,12 @@ export default function ProductSlabPage() {
       prev.map(slab =>
         slab.id === selectedSlab.id
           ? {
-              ...slab,
-              slabTitle: form.slabTitle,
-              category: form.category,
-              product: form.product,
-              pointsPerQty: parseFloat(form.pointsPerQty),
-            }
+            ...slab,
+            slabTitle: form.slabTitle,
+            category: form.category,
+            product: form.product,
+            pointsPerQty: parseFloat(form.pointsPerQty),
+          }
           : slab
       )
     )
@@ -264,10 +264,10 @@ export default function ProductSlabPage() {
         stickyColumns={true}
         columns={[
           { key: 'id', label: 'ID', width: '80px' },
-          { key: 'slabTitle', label: 'Slab Title', width: '200px' },
-          { key: 'invoiceScheme', label: 'Invoice Scheme', width: '220px' },
-          { key: 'category', label: 'Category', width: '150px' },
-          { key: 'product', label: 'Product', width: '180px' },
+          { key: 'slabTitle', label: 'Slab Title', width: '200px', flexible: true, align: 'left' },
+          { key: 'invoiceScheme', label: 'Invoice Scheme', width: '220px', flexible: true, align: 'left' },
+          { key: 'category', label: 'Category', width: '150px', flexible: true, align: 'left' },
+          { key: 'product', label: 'Product', width: '180px', flexible: true, align: 'left' },
           { key: 'pointsPerQty', label: 'Points(per qty)', width: '150px' },
         ]}
         renderActions={(row) => (

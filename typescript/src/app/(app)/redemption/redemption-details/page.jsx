@@ -154,11 +154,11 @@ export default function RedemptionDetailsPage() {
         minWidth="1400px"
         stickyColumns={true}
         columns={[
-          { key: 'customerName', label: 'Customer Name', width: '200px' },
+          { key: 'customerName', label: 'Customer Name', width: '200px', flexible: true, align: 'left' },
           { key: 'date', label: 'Date', width: '130px' },
-          { key: 'city', label: 'City', width: '130px' },
-          { key: 'customerType', label: 'Customer Type', width: '150px' },
-          { key: 'redemptionType', label: 'Redemption Type', width: '170px' },
+          { key: 'city', label: 'City', width: '130px', flexible: true, align: 'left' },
+          { key: 'customerType', label: 'Customer Type', width: '150px', flexible: true, align: 'left' },
+          { key: 'redemptionType', label: 'Redemption Type', width: '170px', flexible: true, align: 'left' },
           { key: 'points', label: 'Points', width: '130px' },
           { key: 'status', label: 'Status', width: '120px' },
         ]}

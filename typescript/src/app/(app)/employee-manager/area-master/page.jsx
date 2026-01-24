@@ -380,11 +380,11 @@ export default function AreaMasterPage() {
           <div className="min-w-[700px] flex flex-col h-full">
             {/* Table Header */}
             <div className="shrink-0 border-b border-zinc-950/10 dark:border-white/10 h-11 flex items-center bg-white dark:bg-zinc-900">
-              <div className="w-[80px] px-6 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">ID</div>
-              <div className="flex-1 px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Area Name</div>
-              <div className="w-[150px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Area Code</div>
-              <div className="w-[180px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">City</div>
-              <div className="w-[160px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Actions</div>
+              <div className="w-[10%] px-6 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">ID</div>
+              <div className="w-[30%] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Area Name</div>
+              <div className="w-[20%] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Area Code</div>
+              <div className="w-[20%] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">City</div>
+              <div className="w-[20%] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Actions</div>
             </div>
 
             {/* Scrollable Body */}
@@ -403,23 +403,22 @@ export default function AreaMasterPage() {
                 currentItems.map((a, index) => (
                   <div
                     key={a.id}
-                    className={`flex items-center py-4 border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${
-                      index === currentItems.length - 1 ? 'border-b-0' : ''
-                    }`}
+                    className={`flex items-center py-4 border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${index === currentItems.length - 1 ? 'border-b-0' : ''
+                      }`}
                   >
-                    <div className="w-[80px] px-6 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums text-center">
+                    <div className="w-[10%] px-6 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums text-center">
                       {a.id}
                     </div>
-                    <div className="flex-1 px-4 text-sm font-medium text-zinc-950 dark:text-white text-center">
+                    <div className="w-[30%] px-4 text-sm font-medium text-zinc-950 dark:text-white text-left">
                       {a.areaName}
                     </div>
-                    <div className="w-[150px] px-4 text-sm text-zinc-700 dark:text-zinc-300 text-center">
+                    <div className="w-[20%] px-4 text-sm text-zinc-700 dark:text-zinc-300 text-left">
                       {a.areaCode}
                     </div>
-                    <div className="w-[180px] px-4 text-sm font-medium text-zinc-950 dark:text-white text-center">
+                    <div className="w-[20%] px-4 text-sm font-medium text-zinc-950 dark:text-white text-left">
                       {a.cityName}
                     </div>
-                    <div className="w-[160px] px-4 flex items-center justify-center gap-3">
+                    <div className="w-[20%] px-4 flex items-center justify-center gap-3">
                       <ActionButton variant="view" title="View" onClick={() => handleView(a)}>
                         <EyeIcon className="w-4 h-4" />
                       </ActionButton>
@@ -452,11 +451,10 @@ export default function AreaMasterPage() {
                 <button
                   key={page}
                   onClick={() => handlePageChange(page)}
-                  className={`px-3 py-1 mx-1 text-sm rounded ${
-                    page === currentPage
+                  className={`px-3 py-1 mx-1 text-sm rounded ${page === currentPage
                       ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900'
                       : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
-                  }`}
+                    }`}
                 >
                   {page}
                 </button>

@@ -31,12 +31,12 @@ const ITEMS_PER_PAGE = 10
 
 function DeleteIcon({ className }) {
   return (
-    <svg 
-      width="16" 
-      height="16" 
-      viewBox="0 0 24 24" 
-      fill="none" 
-      stroke="currentColor" 
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
       strokeWidth="2"
       className={className}
     >
@@ -403,10 +403,10 @@ export default function EmployeeDesignationPage() {
         >
           <div className="min-w-[600px] flex flex-col h-full">
             <div className="shrink-0 border-b border-zinc-950/10 dark:border-white/10 h-11 flex items-center bg-white dark:bg-zinc-900">
-              <div className="w-[120px] px-6 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">ID</div>
-              <div className="flex-1 px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Employee Designation</div>
-              <div className="w-[220px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Hierarchy Level</div>
-              <div className="w-[200px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Actions</div>
+              <div className="w-[10%] pl-6 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">ID</div>
+              <div className="w-[35%] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">Employee Designation</div>
+              <div className="w-[35%] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Hierarchy Level</div>
+              <div className="w-[20%] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">Actions</div>
             </div>
 
             <div className="flex-1 overflow-y-auto
@@ -422,38 +422,37 @@ export default function EmployeeDesignationPage() {
                 </div>
               ) : (
                 currentDesignations.map((designation, index) => (
-                  <div 
-                    key={designation.id} 
-                    className={`flex items-center py-4 border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${
-                      index === currentDesignations.length - 1 ? 'border-b-0' : ''
-                    }`}
+                  <div
+                    key={designation.id}
+                    className={`flex items-center py-4 border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${index === currentDesignations.length - 1 ? 'border-b-0' : ''
+                      }`}
                   >
-                    <div className="w-[120px] px-6 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums text-center">
+                    <div className="w-[10%] pl-6 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums text-left">
                       {designation.id}
                     </div>
-                    <div className="flex-1 px-4 text-sm font-medium text-zinc-950 dark:text-white text-center">
+                    <div className="w-[35%] px-4 text-sm font-medium text-zinc-950 dark:text-white text-left">
                       {designation.designation}
                     </div>
-                    <div className="w-[220px] px-4 text-sm text-zinc-600 dark:text-zinc-400 text-center">
+                    <div className="w-[35%] px-4 text-sm text-zinc-600 dark:text-zinc-400 text-center">
                       {designation.hierarchyLevel}
                     </div>
-                    <div className="w-[200px] px-4 flex items-center justify-center gap-3">
-                      <ActionButton 
-                        variant="view" 
+                    <div className="w-[20%] px-4 flex items-center justify-center gap-3">
+                      <ActionButton
+                        variant="view"
                         title="View"
                         onClick={() => handleView(designation)}
                       >
                         <EyeIcon className="w-4 h-4" />
                       </ActionButton>
-                      <ActionButton 
-                        variant="edit" 
+                      <ActionButton
+                        variant="edit"
                         title="Edit"
                         onClick={() => handleEdit(designation)}
                       >
                         <PencilSquareIcon className="w-4 h-4" />
                       </ActionButton>
-                      <ActionButton 
-                        variant="delete" 
+                      <ActionButton
+                        variant="delete"
                         title="Delete"
                         onClick={() => handleDelete(designation)}
                       >
@@ -481,11 +480,10 @@ export default function EmployeeDesignationPage() {
                 <button
                   key={page}
                   onClick={() => handlePageChange(page)}
-                  className={`px-3 py-1 mx-1 text-sm rounded ${
-                    page === currentPage
-                      ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900'
-                      : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
-                  }`}
+                  className={`px-3 py-1 mx-1 text-sm rounded ${page === currentPage
+                    ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900'
+                    : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                    }`}
                 >
                   {page}
                 </button>

@@ -98,9 +98,12 @@ export default function DistributorPage() {
 
       {/* Table Card */}
       <div className="flex flex-1 flex-col rounded-lg border border-zinc-950/10 dark:border-white/10 overflow-hidden min-h-0">
-        {/* Table Header - Fixed */}
-        <div className="shrink-0 border-b border-zinc-950/10 dark:border-white/10 h-11 flex items-center bg-white dark:bg-zinc-900" style={{ minWidth: '2000px' }}>
-          <div className="w-[60px] pl-6 text-sm font-medium text-zinc-500 dark:text-zinc-400">ID</div>
+        {/* Content Container */}
+        <div className="flex-1 overflow-x-auto overflow-y-auto [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-zinc-300 [&::-webkit-scrollbar-thumb]:rounded-full dark:[&::-webkit-scrollbar-thumb]:bg-zinc-600">
+          <div className="min-w-full w-max">
+            {/* Sticky Table Header */}
+            <div className="shrink-0 border-b border-zinc-950/10 dark:border-white/10 h-11 flex items-center bg-white dark:bg-zinc-900 sticky top-0 z-10">
+              <div className="w-[60px] pl-6 text-sm font-medium text-zinc-500 dark:text-zinc-400">ID</div>
               <div className="w-[140px] text-sm font-medium text-zinc-500 dark:text-zinc-400">Distributor Code</div>
               <div className="w-[220px] text-sm font-medium text-zinc-500 dark:text-zinc-400">Distributor Name</div>
               <div className="w-[160px] text-sm font-medium text-zinc-500 dark:text-zinc-400">GSTIN Number</div>
@@ -110,31 +113,20 @@ export default function DistributorPage() {
               <div className="w-[140px] text-sm font-medium text-zinc-500 dark:text-zinc-400">Customer Code</div>
               <div className="w-[100px] text-sm font-medium text-zinc-500 dark:text-zinc-400">Status</div>
               <div className="w-[140px] text-sm font-medium text-zinc-500 dark:text-zinc-400">Mobile Number</div>
-          <div className="flex-1 min-w-[300px] text-sm font-medium text-zinc-500 dark:text-zinc-400">Address</div>
-        </div>
-
-        {/* Scrollable Table Body */}
-        <div
-          className="flex-1 overflow-y-auto overflow-x-auto
-          [&::-webkit-scrollbar]:w-1
-          [&::-webkit-scrollbar]:h-1
-          [&::-webkit-scrollbar-track]:bg-transparent
-          [&::-webkit-scrollbar-thumb]:bg-zinc-300
-          [&::-webkit-scrollbar-thumb]:rounded-full
-          dark:[&::-webkit-scrollbar-thumb]:bg-zinc-600"
-          style={{ minWidth: '2000px' }}
-        >
-          {distributors.length === 0 ? (
-            <div className="flex items-center justify-center py-12 text-zinc-500 dark:text-zinc-400">
-              No distributors found.
+              <div className="w-[300px] text-sm font-medium text-zinc-500 dark:text-zinc-400">Address</div>
             </div>
-          ) : (
+
+            {/* Scrollable Table Body */}
+            {distributors.length === 0 ? (
+              <div className="flex items-center justify-center py-12 text-zinc-500 dark:text-zinc-400">
+                No distributors found.
+              </div>
+            ) : (
               currentDistributors.map((distributor, index) => (
                 <div
                   key={distributor.id}
-                  className={`flex items-center py-[1.1rem] border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${
-                    index === currentDistributors.length - 1 ? 'border-b-0' : ''
-                  }`}
+                  className={`flex items-center py-[1.1rem] border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${index === currentDistributors.length - 1 ? 'border-b-0' : ''
+                    }`}
                 >
                   <div className="w-[60px] pl-6 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums">
                     {distributor.id}
@@ -162,22 +154,22 @@ export default function DistributorPage() {
                   </div>
                   <div className="w-[100px] text-sm">
                     <span
-                      className={`inline-flex items-center px-2 py-1 rounded text-xs font-medium ${
-                        distributor.status === 'Active'
+                      className={`inline-flex items-center px-2 py-1 rounded text-xs font-medium ${distributor.status === 'Active'
                           ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
                           : 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'
-                      }`}
+                        }`}
                     >
                       {distributor.status}
                     </span>
                   </div>
                   <div className="w-[140px] text-sm text-zinc-600 dark:text-zinc-300">{distributor.mobileNumber}</div>
-                  <div className="flex-1 min-w-[300px] text-sm text-zinc-600 dark:text-zinc-300 pr-4">
+                  <div className="w-[300px] text-sm text-zinc-600 dark:text-zinc-300 pr-4">
                     {distributor.address}
                   </div>
-              </div>
-            ))
-          )}
+                </div>
+              ))
+            )}
+          </div>
         </div>
 
         {/* Pagination Footer */}

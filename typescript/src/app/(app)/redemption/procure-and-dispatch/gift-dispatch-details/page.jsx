@@ -109,17 +109,17 @@ export default function GiftDispatchDetailsPage() {
     const updatedDispatches = dispatches.map((d) =>
       d.id === selectedDispatch.id
         ? {
-            ...d,
-            redemptionHeader,
-            redemptionDetail,
-            address,
-            consignmentReference,
-            docket,
-            shippingDate,
-            deliveryDate: deliveryDate || undefined,
-            deliveryProof: deliveryProof || undefined,
-            status,
-          }
+          ...d,
+          redemptionHeader,
+          redemptionDetail,
+          address,
+          consignmentReference,
+          docket,
+          shippingDate,
+          deliveryDate: deliveryDate || undefined,
+          deliveryProof: deliveryProof || undefined,
+          status,
+        }
         : d
     )
 
@@ -177,19 +177,18 @@ export default function GiftDispatchDetailsPage() {
     deliveryProof: item.deliveryProof || '-',
     status: (
       <span
-        className={`inline-flex rounded-full px-2 py-1 text-xs font-semibold ${
-          item.status === 'Delivered'
+        className={`inline-flex rounded-full px-2 py-1 text-xs font-semibold ${item.status === 'Delivered'
             ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400'
             : item.status === 'In Transit'
-            ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400'
-            : item.status === 'Processing'
-            ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400'
-            : item.status === 'Pending'
-            ? 'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-400'
-            : item.status === 'Cancelled'
-            ? 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400'
-            : 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400'
-        }`}
+              ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400'
+              : item.status === 'Processing'
+                ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400'
+                : item.status === 'Pending'
+                  ? 'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-400'
+                  : item.status === 'Cancelled'
+                    ? 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400'
+                    : 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400'
+          }`}
       >
         {item.status}
       </span>
@@ -223,10 +222,10 @@ export default function GiftDispatchDetailsPage() {
         stickyColumns={true}
         columns={[
           { key: 'id', label: 'ID', width: '100px' },
-          { key: 'redemptionHeader', label: 'Redemption Header', width: '150px' },
-          { key: 'redemptionDetail', label: 'Redemption Detail', width: '250px' },
-          { key: 'consignmentReference', label: 'Consignment Ref', width: '180px' },
-          { key: 'docket', label: 'Docket', width: '150px' },
+          { key: 'redemptionHeader', label: 'Redemption Header', width: '150px', flexible: true, align: 'left' },
+          { key: 'redemptionDetail', label: 'Redemption Detail', width: '250px', flexible: true, align: 'left' },
+          { key: 'consignmentReference', label: 'Consignment Ref', width: '180px', flexible: true, align: 'left' },
+          { key: 'docket', label: 'Docket', width: '150px', flexible: true, align: 'left' },
           { key: 'shippingDate', label: 'Shipping Date', width: '130px' },
           { key: 'deliveryDate', label: 'Delivery Date', width: '130px' },
           { key: 'deliveryProof', label: 'Delivery Proof', width: '150px' },

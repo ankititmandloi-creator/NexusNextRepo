@@ -206,16 +206,16 @@ export default function OrderPage() {
         stickyColumns={true}
         columns={[
           { key: 'id', label: 'ID', width: '80px' },
-          { key: 'orderNumber', label: 'Order Number', width: '160px' },
+          { key: 'orderNumber', label: 'Order Number', width: '160px', flexible: true, align: 'left' },
           { key: 'orderDate', label: 'Order Date', width: '130px' },
-          { key: 'orderSeller', label: 'Order Seller', width: '180px' },
-          { key: 'orderBuyer', label: 'Order Buyer', width: '180px' },
+          { key: 'orderSeller', label: 'Order Seller', width: '180px', flexible: true, align: 'left' },
+          { key: 'orderBuyer', label: 'Order Buyer', width: '180px', flexible: true, align: 'left' },
           { key: 'orderQuantity', label: 'Quantity', width: '100px' },
           { key: 'orderValue', label: 'Order Value', width: '130px' },
           { key: 'orderStatus', label: 'Status', width: '120px' },
           { key: 'changeStatus', label: 'Change Status', width: '150px' },
           { key: 'deliveryDate', label: 'Delivery Date', width: '130px' },
-          { key: 'remark', label: 'Remark', width: '180px' },
+          { key: 'remark', label: 'Remark', width: '180px', flexible: true, align: 'left' },
           { key: 'flag', label: 'Flag', width: '120px' },
         ]}
         pagination={

@@ -9,10 +9,10 @@ import Actions from '../../../basic-master/address-master/common/components/Acti
 import Header from '../../../basic-master/address-master/common/components/Header.jsx'
 import CommonTable from '../../../basic-master/address-master/common/components/Table.jsx'
 import CommonPagination from '../../../basic-master/address-master/common/components/Pagination.jsx'
-import { 
-  ViewAlert, 
-  EditAlert, 
-  DeleteAlert 
+import {
+  ViewAlert,
+  EditAlert,
+  DeleteAlert
 } from '../../../basic-master/address-master/common/components/Alert.jsx'
 
 // ============================================================================
@@ -209,7 +209,7 @@ export default function AttendancePage() {
   // Modal state management
   const [activeModal, setActiveModal] = useState(null)
   const [selectedAttendance, setSelectedAttendance] = useState(null)
-  
+
   // Form state for Add modal
   const [addForm, setAddForm] = useState({
     employeeId: '',
@@ -306,18 +306,18 @@ export default function AttendancePage() {
       prev.map(a =>
         a.id === selectedAttendance.id
           ? {
-              ...a,
-              attendanceDate: updated.attendanceDate,
-              employeeId: Number(updated.employeeId),
-              employeeName: employees.find(e => e.id == updated.employeeId)?.name || a.employeeName,
-              employeeCode: employees.find(e => e.id == updated.employeeId)?.code || a.employeeCode,
-              checkinDate: updated.checkinDate,
-              checkinLocation: updated.checkinLocation,
-              checkinImage: updated.checkinImage || a.checkinImage,
-              checkoutDate: updated.checkoutDate,
-              checkoutLocation: updated.checkoutLocation,
-              checkoutImage: updated.checkoutImage || a.checkoutImage,
-            }
+            ...a,
+            attendanceDate: updated.attendanceDate,
+            employeeId: Number(updated.employeeId),
+            employeeName: employees.find(e => e.id == updated.employeeId)?.name || a.employeeName,
+            employeeCode: employees.find(e => e.id == updated.employeeId)?.code || a.employeeCode,
+            checkinDate: updated.checkinDate,
+            checkinLocation: updated.checkinLocation,
+            checkinImage: updated.checkinImage || a.checkinImage,
+            checkoutDate: updated.checkoutDate,
+            checkoutLocation: updated.checkoutLocation,
+            checkoutImage: updated.checkoutImage || a.checkoutImage,
+          }
           : a
       )
     )
@@ -367,26 +367,26 @@ export default function AttendancePage() {
       <CommonTable
         data={currentAttendance.map(record => ({
           id: record.id,
-          attendanceDate: new Date(record.attendanceDate).toLocaleDateString('en-US', { 
-            month: 'short', 
-            day: 'numeric', 
-            year: 'numeric' 
+          attendanceDate: new Date(record.attendanceDate).toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric'
           }),
           employeeName: record.employeeName,
           employeeCode: record.employeeCode,
-          checkinDate: new Date(record.checkinDate).toLocaleString('en-US', { 
-            month: 'short', 
-            day: 'numeric', 
-            hour: '2-digit', 
-            minute: '2-digit' 
+          checkinDate: new Date(record.checkinDate).toLocaleString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
           }),
           checkinLocation: record.checkinLocation,
           checkinImage: <Avatar src={record.checkinImage} className="size-6" />,
-          checkoutDate: record.checkoutDate ? new Date(record.checkoutDate).toLocaleString('en-US', { 
-            month: 'short', 
-            day: 'numeric', 
-            hour: '2-digit', 
-            minute: '2-digit' 
+          checkoutDate: record.checkoutDate ? new Date(record.checkoutDate).toLocaleString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
           }) : '-',
           checkoutLocation: record.checkoutLocation || '-',
           checkoutImage: record.checkoutImage ? <Avatar src={record.checkoutImage} className="size-6" /> : <span className="text-zinc-400">-</span>,
@@ -398,13 +398,13 @@ export default function AttendancePage() {
         columns={[
           { key: 'id', label: 'ID', width: '80px' },
           { key: 'attendanceDate', label: 'Date', width: '130px' },
-          { key: 'employeeName', label: 'Employee Name', width: '160px' },
-          { key: 'employeeCode', label: 'Code', width: '110px' },
+          { key: 'employeeName', label: 'Employee Name', width: '160px', flexible: true, align: 'left' },
+          { key: 'employeeCode', label: 'Code', width: '110px', align: 'left' },
           { key: 'checkinDate', label: 'Check In', width: '160px' },
-          { key: 'checkinLocation', label: 'In Location', width: '160px' },
+          { key: 'checkinLocation', label: 'In Location', width: '220px', flexible: true, align: 'left' },
           { key: 'checkinImage', label: 'In Image', width: '90px' },
           { key: 'checkoutDate', label: 'Check Out', width: '160px' },
-          { key: 'checkoutLocation', label: 'Out Location', width: '160px' },
+          { key: 'checkoutLocation', label: 'Out Location', width: '220px', flexible: true, align: 'left' },
           { key: 'checkoutImage', label: 'Out Image', width: '90px' },
         ]}
         renderActions={(row) => (
@@ -446,7 +446,7 @@ export default function AttendancePage() {
                     ebkit-scrollbar-thumb]:bg-zinc-300
               dark:[&::-webkit-scrollbar-thumb]:bg-zinc-600
               [&::-webkit-scrollbar-thumb]:rounded-full">
-              
+
               {/* Row 1: Employee and Date */}
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
@@ -455,7 +455,7 @@ export default function AttendancePage() {
                   </label>
                   <select
                     value={addForm.employeeId}
-                    onChange={(e) => setAddForm({...addForm, employeeId: e.target.value})}
+                    onChange={(e) => setAddForm({ ...addForm, employeeId: e.target.value })}
                     className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                   >
                     <option value="">Select Employee</option>
@@ -474,7 +474,7 @@ export default function AttendancePage() {
                   <input
                     type="date"
                     value={addForm.attendanceDate}
-                    onChange={(e) => setAddForm({...addForm, attendanceDate: e.target.value})}
+                    onChange={(e) => setAddForm({ ...addForm, attendanceDate: e.target.value })}
                     className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                   />
                 </div>
@@ -483,7 +483,7 @@ export default function AttendancePage() {
               {/* Check In Section */}
               <div className="pt-2 border-t border-zinc-200 dark:border-zinc-700">
                 <h4 className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 mb-3">Check In Details</h4>
-                
+
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
@@ -492,7 +492,7 @@ export default function AttendancePage() {
                     <input
                       type="datetime-local"
                       value={addForm.checkinDate}
-                      onChange={(e) => setAddForm({...addForm, checkinDate: e.target.value})}
+                      onChange={(e) => setAddForm({ ...addForm, checkinDate: e.target.value })}
                       className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                     />
                   </div>
@@ -505,7 +505,7 @@ export default function AttendancePage() {
                       type="text"
                       placeholder="e.g., Office Main Gate"
                       value={addForm.checkinLocation}
-                      onChange={(e) => setAddForm({...addForm, checkinLocation: e.target.value})}
+                      onChange={(e) => setAddForm({ ...addForm, checkinLocation: e.target.value })}
                       className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                     />
                   </div>
@@ -523,7 +523,7 @@ export default function AttendancePage() {
                       if (file) {
                         const reader = new FileReader()
                         reader.onload = (event) => {
-                          setAddForm({...addForm, checkinImage: event.target?.result})
+                          setAddForm({ ...addForm, checkinImage: event.target?.result })
                         }
                         reader.readAsDataURL(file)
                       }
@@ -536,7 +536,7 @@ export default function AttendancePage() {
               {/* Check Out Section */}
               <div className="pt-2 border-t border-zinc-200 dark:border-zinc-700">
                 <h4 className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 mb-3">Check Out Details</h4>
-                
+
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
@@ -545,7 +545,7 @@ export default function AttendancePage() {
                     <input
                       type="datetime-local"
                       value={addForm.checkoutDate}
-                      onChange={(e) => setAddForm({...addForm, checkoutDate: e.target.value})}
+                      onChange={(e) => setAddForm({ ...addForm, checkoutDate: e.target.value })}
                       className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                     />
                   </div>
@@ -558,7 +558,7 @@ export default function AttendancePage() {
                       type="text"
                       placeholder="e.g., Office Main Gate"
                       value={addForm.checkoutLocation}
-                      onChange={(e) => setAddForm({...addForm, checkoutLocation: e.target.value})}
+                      onChange={(e) => setAddForm({ ...addForm, checkoutLocation: e.target.value })}
                       className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                     />
                   </div>
@@ -576,7 +576,7 @@ export default function AttendancePage() {
                       if (file) {
                         const reader = new FileReader()
                         reader.onload = (event) => {
-                          setAddForm({...addForm, checkoutImage: event.target?.result})
+                          setAddForm({ ...addForm, checkoutImage: event.target?.result })
                         }
                         reader.readAsDataURL(file)
                       }
@@ -641,7 +641,7 @@ export default function AttendancePage() {
                   [&::-webkit-scrollbar-thumb]:bg-zinc-300
                   dark:[&::-webkit-scrollbar-thumb]:bg-zinc-600
                   [&::-webkit-scrollbar-thumb]:rounded-full">
-                  
+
                   {/* Row 1: Employee and Date */}
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-1.5">
@@ -650,7 +650,7 @@ export default function AttendancePage() {
                       </label>
                       <select
                         value={selectedAttendance.employeeId}
-                        onChange={(e) => setSelectedAttendance({...selectedAttendance, employeeId: Number(e.target.value), employeeName: employees.find(emp => emp.id == e.target.value)?.name || selectedAttendance.employeeName, employeeCode: employees.find(emp => emp.id == e.target.value)?.code || selectedAttendance.employeeCode})}
+                        onChange={(e) => setSelectedAttendance({ ...selectedAttendance, employeeId: Number(e.target.value), employeeName: employees.find(emp => emp.id == e.target.value)?.name || selectedAttendance.employeeName, employeeCode: employees.find(emp => emp.id == e.target.value)?.code || selectedAttendance.employeeCode })}
                         className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                       >
                         <option value="">Select Employee</option>
@@ -669,7 +669,7 @@ export default function AttendancePage() {
                       <input
                         type="date"
                         value={selectedAttendance.attendanceDate}
-                        onChange={(e) => setSelectedAttendance({...selectedAttendance, attendanceDate: e.target.value})}
+                        onChange={(e) => setSelectedAttendance({ ...selectedAttendance, attendanceDate: e.target.value })}
                         className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                       />
                     </div>
@@ -678,7 +678,7 @@ export default function AttendancePage() {
                   {/* Check In Section */}
                   <div className="pt-2 border-t border-zinc-200 dark:border-zinc-700">
                     <h4 className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 mb-3">Check In Details</h4>
-                    
+
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-1.5">
                         <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
@@ -687,7 +687,7 @@ export default function AttendancePage() {
                         <input
                           type="datetime-local"
                           value={selectedAttendance.checkinDate.replace(' ', 'T').substring(0, 16)}
-                          onChange={(e) => setSelectedAttendance({...selectedAttendance, checkinDate: e.target.value.replace('T', ' ') + ':00'})}
+                          onChange={(e) => setSelectedAttendance({ ...selectedAttendance, checkinDate: e.target.value.replace('T', ' ') + ':00' })}
                           className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                         />
                       </div>
@@ -700,7 +700,7 @@ export default function AttendancePage() {
                           type="text"
                           placeholder="e.g., Office Main Gate"
                           value={selectedAttendance.checkinLocation}
-                          onChange={(e) => setSelectedAttendance({...selectedAttendance, checkinLocation: e.target.value})}
+                          onChange={(e) => setSelectedAttendance({ ...selectedAttendance, checkinLocation: e.target.value })}
                           className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                         />
                       </div>
@@ -718,7 +718,7 @@ export default function AttendancePage() {
                           if (file) {
                             const reader = new FileReader()
                             reader.onload = (event) => {
-                              setSelectedAttendance({...selectedAttendance, checkinImage: event.target?.result})
+                              setSelectedAttendance({ ...selectedAttendance, checkinImage: event.target?.result })
                             }
                             reader.readAsDataURL(file)
                           }
@@ -736,7 +736,7 @@ export default function AttendancePage() {
                   {/* Check Out Section */}
                   <div className="pt-2 border-t border-zinc-200 dark:border-zinc-700">
                     <h4 className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 mb-3">Check Out Details</h4>
-                    
+
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-1.5">
                         <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
@@ -745,7 +745,7 @@ export default function AttendancePage() {
                         <input
                           type="datetime-local"
                           value={selectedAttendance.checkoutDate ? selectedAttendance.checkoutDate.replace(' ', 'T').substring(0, 16) : ''}
-                          onChange={(e) => setSelectedAttendance({...selectedAttendance, checkoutDate: e.target.value ? e.target.value.replace('T', ' ') + ':00' : ''})}
+                          onChange={(e) => setSelectedAttendance({ ...selectedAttendance, checkoutDate: e.target.value ? e.target.value.replace('T', ' ') + ':00' : '' })}
                           className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                         />
                       </div>
@@ -758,7 +758,7 @@ export default function AttendancePage() {
                           type="text"
                           placeholder="e.g., Office Main Gate"
                           value={selectedAttendance.checkoutLocation || ''}
-                          onChange={(e) => setSelectedAttendance({...selectedAttendance, checkoutLocation: e.target.value})}
+                          onChange={(e) => setSelectedAttendance({ ...selectedAttendance, checkoutLocation: e.target.value })}
                           className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                         />
                       </div>
@@ -776,7 +776,7 @@ export default function AttendancePage() {
                           if (file) {
                             const reader = new FileReader()
                             reader.onload = (event) => {
-                              setSelectedAttendance({...selectedAttendance, checkoutImage: event.target?.result})
+                              setSelectedAttendance({ ...selectedAttendance, checkoutImage: event.target?.result })
                             }
                             reader.readAsDataURL(file)
                           }

@@ -284,7 +284,7 @@ function DeleteCustomerTypeAlert({ isOpen, onClose, customerType, onConfirm }) {
     <Alert open={isOpen} onClose={onClose}>
       <AlertTitle>Are you sure you want to delete this customer type?</AlertTitle>
       <AlertDescription>
-        You are about to delete <strong className="text-zinc-900 dark:text-white">{customerType.customerType}</strong>. 
+        You are about to delete <strong className="text-zinc-900 dark:text-white">{customerType.customerType}</strong>.
         This action cannot be undone. All associated data will be permanently removed.
       </AlertDescription>
       <AlertActions>
@@ -432,10 +432,10 @@ export default function CustomerTypePage() {
               <div className="w-[100px] px-6 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">
                 ID
               </div>
-              <div className="flex-1 px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">
+              <div className="flex-1 px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">
                 Customer Type
               </div>
-              <div className="flex-1 px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">
+              <div className="flex-1 px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-left">
                 Loyalty Entry Type
               </div>
               <div className="w-[160px] px-4 text-sm font-medium text-zinc-500 dark:text-zinc-400 text-center">
@@ -453,17 +453,16 @@ export default function CustomerTypePage() {
                 currentCustomerTypes.map((customerType, index) => (
                   <div
                     key={customerType.id}
-                    className={`flex items-center py-4 border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${
-                      index === currentCustomerTypes.length - 1 ? 'border-b-0' : ''
-                    }`}
+                    className={`flex items-center py-4 border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${index === currentCustomerTypes.length - 1 ? 'border-b-0' : ''
+                      }`}
                   >
                     <div className="w-[100px] px-6 text-sm text-zinc-500 dark:text-zinc-400 tabular-nums text-center">
                       {customerType.id}
                     </div>
-                    <div className="flex-1 px-4 text-sm font-medium text-zinc-950 dark:text-white text-center">
+                    <div className="flex-1 px-4 text-sm font-medium text-zinc-950 dark:text-white text-left">
                       {customerType.customerType}
                     </div>
-                    <div className="flex-1 px-4 text-sm text-zinc-600 dark:text-zinc-400 text-center">
+                    <div className="flex-1 px-4 text-sm text-zinc-600 dark:text-zinc-400 text-left">
                       {customerType.loyaltyEntryType}
                     </div>
                     <div className="w-[160px] px-4 flex items-center justify-center">

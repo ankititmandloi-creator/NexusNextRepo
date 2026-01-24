@@ -6,11 +6,11 @@ import Actions from '../../basic-master/address-master/common/components/Actions
 import Header from '../../basic-master/address-master/common/components/Header.jsx'
 import CommonPagination from '../../basic-master/address-master/common/components/Pagination.jsx'
 import CommonTable from '../../basic-master/address-master/common/components/Table.jsx'
-import { 
-  ViewAlert, 
-  EditAlert, 
-  DeleteAlert, 
-  AddAlert 
+import {
+  ViewAlert,
+  EditAlert,
+  DeleteAlert,
+  AddAlert
 } from '../../basic-master/address-master/common/components/Alert.jsx'
 
 // ============================================================================
@@ -169,10 +169,10 @@ export default function ExpenseCitiesPage() {
       prev.map(city =>
         city.id === selectedCity.id
           ? {
-              ...city,
-              expenseCity: form.expenseCity,
-              expenseCategory: form.expenseCategory,
-            }
+            ...city,
+            expenseCity: form.expenseCity,
+            expenseCategory: form.expenseCategory,
+          }
           : city
       )
     )
@@ -218,17 +218,16 @@ export default function ExpenseCitiesPage() {
           id: city.id,
           expenseCity: city.expenseCity,
           expenseCategory: (
-            <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${
-              city.expenseCategory === 'Metro City' 
+            <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${city.expenseCategory === 'Metro City'
                 ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400'
                 : city.expenseCategory === 'Tier 1 City'
-                ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400'
-                : city.expenseCategory === 'Tier 2 City'
-                ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
-                : city.expenseCategory === 'Tier 3 City'
-                ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400'
-                : 'bg-gray-100 text-gray-700 dark:bg-gray-900/30 dark:text-gray-400'
-            }`}>
+                  ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400'
+                  : city.expenseCategory === 'Tier 2 City'
+                    ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
+                    : city.expenseCategory === 'Tier 3 City'
+                      ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400'
+                      : 'bg-gray-100 text-gray-700 dark:bg-gray-900/30 dark:text-gray-400'
+              }`}>
               {city.expenseCategory}
             </span>
           ),
@@ -238,9 +237,9 @@ export default function ExpenseCitiesPage() {
         minWidth="900px"
         stickyColumns={true}
         columns={[
-          { key: 'id', label: 'ID', width: '80px' },
-          { key: 'expenseCity', label: 'Expense City', width: '250px' },
-          { key: 'expenseCategory', label: 'Expense Category', width: '200px' },
+          { key: 'id', label: 'ID', width: '10%' },
+          { key: 'expenseCity', label: 'Expense City', width: '40%', align: 'left' },
+          { key: 'expenseCategory', label: 'Expense Category', width: '30%' },
         ]}
         renderActions={(row) => (
           <Actions

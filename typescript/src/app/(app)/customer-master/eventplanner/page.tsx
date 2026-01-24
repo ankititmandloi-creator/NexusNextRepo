@@ -151,9 +151,9 @@ export default function EventPlannerPage() {
       prev.map((event) =>
         event.id === selectedEvent.id
           ? {
-              ...event,
-              eventRemark: editForm.eventRemark || event.eventRemark,
-            }
+            ...event,
+            eventRemark: editForm.eventRemark || event.eventRemark,
+          }
           : event
       )
     )
@@ -207,19 +207,19 @@ export default function EventPlannerPage() {
         stickyColumns={true}
         columns={[
           { key: 'id', label: 'ID', width: '90px' },
-          { key: 'eventType', label: 'Event Type', width: '140px' },
-          { key: 'eventRemark', label: 'Event Remark', width: '200px' },
+          { key: 'eventType', label: 'Event Type', width: '140px', flexible: true, align: 'left' },
+          { key: 'eventRemark', label: 'Event Remark', width: '200px', flexible: true, align: 'left' },
           { key: 'expectedInvitees', label: 'Expected Invitees', width: '130px' },
           { key: 'budgetPerInvitee', label: 'Budget Per Invitee', width: '140px' },
-          { key: 'budgetaryAttachment', label: 'Budgetary Attachment', width: '170px' },
+          { key: 'budgetaryAttachment', label: 'Budgetary Attachment', width: '170px', flexible: true, align: 'left' },
           { key: 'eventDate', label: 'Event Date', width: '120px' },
           { key: 'status', label: 'Status', width: '110px' },
-          { key: 'sharedOrCompanyPaid', label: 'Shared or Company Paid', width: '180px' },
+          { key: 'sharedOrCompanyPaid', label: 'Shared or Company Paid', width: '180px', flexible: true, align: 'left' },
           { key: 'companyRatio', label: 'Company Ratio', width: '130px' },
-          { key: 'partnerAssociation', label: 'Partner Association', width: '160px' },
+          { key: 'partnerAssociation', label: 'Partner Association', width: '160px', flexible: true, align: 'left' },
           { key: 'actualExpense', label: 'Actual Expense', width: '130px' },
-          { key: 'billAttachment', label: 'Bill Attachment', width: '140px' },
-          { key: 'eventByEmployee', label: 'Event By Employee', width: '160px' },
+          { key: 'billAttachment', label: 'Bill Attachment', width: '140px', flexible: true, align: 'left' },
+          { key: 'eventByEmployee', label: 'Event By Employee', width: '160px', flexible: true, align: 'left' },
         ]}
         renderActions={(row: any) => (
           <Actions

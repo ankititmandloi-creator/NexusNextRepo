@@ -19,7 +19,7 @@ export default function RewardPrimaryCategoryPage() {
   const [activeModal, setActiveModal] = useState(null)
   const [selectedCategory, setSelectedCategory] = useState(null)
   const [currentPage, setCurrentPage] = useState(1)
-  
+
   // Form states
   const [categoryName, setCategoryName] = useState('')
   const [categoryImage, setCategoryImage] = useState('')
@@ -66,7 +66,7 @@ export default function RewardPrimaryCategoryPage() {
     if (!trimmedName) return
 
     setIsSubmitting(true)
-    
+
     try {
       const newCategory = await createPrimaryCategory({
         name: trimmedName,
@@ -86,7 +86,7 @@ export default function RewardPrimaryCategoryPage() {
     if (!selectedCategory || !categoryName.trim()) return
 
     setIsSubmitting(true)
-    
+
     try {
       await updatePrimaryCategory(selectedCategory.id, {
         name: categoryName,
@@ -98,11 +98,11 @@ export default function RewardPrimaryCategoryPage() {
         prev.map((category) =>
           category.id === selectedCategory.id
             ? {
-                ...category,
-                name: categoryName,
-                slug: slugifyLabel(categoryName),
-                image: categoryImage || category.image,
-              }
+              ...category,
+              name: categoryName,
+              slug: slugifyLabel(categoryName),
+              image: categoryImage || category.image,
+            }
             : category
         )
       )
@@ -115,9 +115,9 @@ export default function RewardPrimaryCategoryPage() {
 
   const handleDelete = async () => {
     if (!selectedCategory) return
-    
+
     setIsSubmitting(true)
-    
+
     try {
       await deletePrimaryCategory(selectedCategory.id)
       setCategories((prev) => prev.filter((category) => category.id !== selectedCategory.id))
@@ -177,11 +177,11 @@ export default function RewardPrimaryCategoryPage() {
         minWidth="1200px"
         stickyColumns={true}
         columns={[
-          { key: 'id', label: 'ID', width: '120px' },
-          { key: 'categoryName', label: 'Primary Category Name', width: '250px' },
-          { key: 'image', label: 'Primary Category Image', width: '180px' },
-          { key: 'baseOverview', label: 'Base Categories', width: '180px' },
-          { key: 'navigator', label: 'Navigate', width: '120px' },
+          { key: 'id', label: 'ID', width: '100px' },
+          { key: 'categoryName', label: 'Primary Category Name', width: '300px', align: 'left' },
+          { key: 'image', label: 'Primary Category Image', width: '220px', align: 'left' },
+          { key: 'baseOverview', label: 'Base Categories', width: '200px', align: 'left' },
+          { key: 'navigator', label: 'Navigate', width: '140px' },
         ]}
         renderActions={(row) => (
           <Actions

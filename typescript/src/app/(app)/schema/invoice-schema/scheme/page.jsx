@@ -7,11 +7,11 @@ import Actions from '../../../basic-master/address-master/common/components/Acti
 import Header from '../../../basic-master/address-master/common/components/Header.jsx'
 import CommonPagination from '../../../basic-master/address-master/common/components/Pagination.jsx'
 import CommonTable from '../../../basic-master/address-master/common/components/Table.jsx'
-import { 
-  ViewAlert, 
-  EditAlert, 
-  DeleteAlert, 
-  AddAlert 
+import {
+  ViewAlert,
+  EditAlert,
+  DeleteAlert,
+  AddAlert
 } from '../../../basic-master/address-master/common/components/Alert.jsx'
 
 // ============================================================================
@@ -272,15 +272,15 @@ export default function SchemePage() {
       prev.map(scheme =>
         scheme.id === selectedScheme.id
           ? {
-              ...scheme,
-              title: form.title,
-              type: form.type,
-              schemeOn: form.schemeOn,
-              validFrom: form.validFrom,
-              validTo: form.validTo,
-              customerType: form.customerType,
-              status: form.status,
-            }
+            ...scheme,
+            title: form.title,
+            type: form.type,
+            schemeOn: form.schemeOn,
+            validFrom: form.validFrom,
+            validTo: form.validTo,
+            customerType: form.customerType,
+            status: form.status,
+          }
           : scheme
       )
     )
@@ -343,12 +343,12 @@ export default function SchemePage() {
         stickyColumns={true}
         columns={[
           { key: 'id', label: 'ID', width: '80px' },
-          { key: 'title', label: 'Title', width: '220px' },
-          { key: 'type', label: 'Type', width: '150px' },
-          { key: 'schemeOn', label: 'Scheme On', width: '150px' },
+          { key: 'title', label: 'Title', width: '220px', flexible: true, align: 'left' },
+          { key: 'type', label: 'Type', width: '150px', align: 'left' },
+          { key: 'schemeOn', label: 'Scheme On', width: '150px', align: 'left' },
           { key: 'validFrom', label: 'Valid From', width: '130px' },
           { key: 'validTo', label: 'Valid To', width: '130px' },
-          { key: 'customerType', label: 'Customer Type', width: '150px' },
+          { key: 'customerType', label: 'Customer Type', width: '150px', align: 'left' },
           { key: 'status', label: 'Status', width: '120px' },
           { key: 'activity', label: 'Activity', width: '240px' },
         ]}
