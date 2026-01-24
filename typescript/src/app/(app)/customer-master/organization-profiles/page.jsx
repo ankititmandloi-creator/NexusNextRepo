@@ -25,110 +25,110 @@ const ITEMS_PER_PAGE = 10
 const initialOrganizations = [
   {
     id: 1,
-    name: 'S.R & COMPANY',
+    name: 'Alpha Corp',
     code: 'CUST000768',
-    gstin: '08AHSPL0930D2ZE',
+    gstin: '00AAAAA0000A1Z5',
     state: 'Rajasthan',
     status: 'Active',
-    contactPerson: 'Rajesh Sharma',
-    mobile: '9855051698',
-    email: 'sr.company@example.com',
-    billingAddress: 'Near Bus Stand, Jaipur',
-    billingAddress2: 'Malviya Nagar',
+    contactPerson: 'John Doe',
+    mobile: '1234567890',
+    email: 'contact@alphacorp.com',
+    billingAddress: '123 Tech Park',
+    billingAddress2: 'Innovation Hub',
     cityState: 'Jaipur, Rajasthan',
-    pan: 'AHSPL0930D',
+    pan: 'ABCDE1234F',
     bankDetails: 'HDFC Bank - 12345678901234',
-    username: '9855051698',
+    username: '1234567890',
     activatedOn: '2025-11-13 15:28:55',
   },
   {
     id: 2,
-    name: 'India Lube',
+    name: 'Beta Industries',
     code: 'CUST000766',
-    gstin: '10AGBPK2990C1Z0',
+    gstin: '00BBBBB0000B1Z5',
     state: 'Bihar',
     status: 'Active',
-    contactPerson: 'Amit Kumar',
-    mobile: '9876543210',
-    email: 'indialube@example.com',
-    billingAddress: 'Main Road, Patna',
-    billingAddress2: 'Near Railway Station',
+    contactPerson: 'Jane Smith',
+    mobile: '1234567890',
+    email: 'contact@betaindustries.com',
+    billingAddress: '456 Industrial Zone',
+    billingAddress2: 'Sector 4',
     cityState: 'Patna, Bihar',
-    pan: 'AGBPK2990C',
+    pan: 'FGHIJ5678K',
     bankDetails: 'SBI - 98765432109876',
-    username: '9876543210',
+    username: '1234567890',
     activatedOn: '2025-10-15 10:20:30',
   },
   {
     id: 3,
-    name: 'Goel Sons',
+    name: 'Gamma Traders',
     code: 'CUST000765',
-    gstin: '36AAPPG4447A1ZW',
+    gstin: '00CCCCC0000C1Z5',
     state: 'Telangana',
     status: 'Active',
-    contactPerson: 'Rakesh Goel',
-    mobile: '9123456789',
-    email: 'goelsons@example.com',
-    billingAddress: 'Banjara Hills, Hyderabad',
-    billingAddress2: 'Road No 12',
+    contactPerson: 'Robert Johnson',
+    mobile: '1234567890',
+    email: 'contact@gammatraders.com',
+    billingAddress: '789 Commercial High Street',
+    billingAddress2: 'City Center',
     cityState: 'Hyderabad, Telangana',
-    pan: 'AAPPG4447A',
+    pan: 'LMNOP9012Q',
     bankDetails: 'ICICI Bank - 11223344556677',
-    username: '9123456789',
+    username: '1234567890',
     activatedOn: '2025-09-20 14:45:22',
   },
   {
     id: 4,
-    name: 'SHYAM AUTOMOBILES',
+    name: 'Delta Motors',
     code: 'CUST000764',
-    gstin: '21AATPA4114E1ZD',
+    gstin: '00DDDDD0000D1Z5',
     state: 'Orissa',
     status: 'Active',
-    contactPerson: 'Shyam Prasad',
-    mobile: '9234567890',
-    email: 'shyamauto@example.com',
-    billingAddress: 'Cuttack Road, Bhubaneswar',
-    billingAddress2: 'Sector 5',
+    contactPerson: 'Michael Brown',
+    mobile: '1234567890',
+    email: 'contact@deltamotors.com',
+    billingAddress: '321 Auto Estate',
+    billingAddress2: 'Highway Road',
     cityState: 'Bhubaneswar, Orissa',
-    pan: 'AATPA4114E',
+    pan: 'RSTUV3456W',
     bankDetails: 'PNB - 55667788990011',
-    username: '9234567890',
+    username: '1234567890',
     activatedOn: '2025-08-10 09:15:40',
   },
   {
     id: 5,
-    name: 'Super Auto Sales',
+    name: 'Epsilon Sales',
     code: 'CUST000763',
-    gstin: '07AAMPK7118B1ZW',
+    gstin: '00EEEEE0000E1Z5',
     state: 'Delhi',
     status: 'Active',
-    contactPerson: 'Vijay Malhotra',
-    mobile: '9345678901',
-    email: 'superauto@example.com',
-    billingAddress: 'Connaught Place',
-    billingAddress2: 'Block B',
+    contactPerson: 'William Davis',
+    mobile: '1234567890',
+    email: 'contact@epsilonsales.com',
+    billingAddress: '654 Market Place',
+    billingAddress2: 'Central District',
     cityState: 'New Delhi, Delhi',
-    pan: 'AAMPK7118B',
+    pan: 'XYZAB7890C',
     bankDetails: 'Axis Bank - 22334455667788',
-    username: '9345678901',
+    username: '1234567890',
     activatedOn: '2025-07-05 11:30:15',
   },
   {
     id: 6,
-    name: 'VAISHNAVI AUTO MOBILE',
+    name: 'Zeta Auto',
     code: 'CUST000761',
-    gstin: '09CJGPP9393G2ZG',
+    gstin: '00FFFFF0000F1Z5',
     state: 'Uttar Pradesh',
     status: 'Active',
-    contactPerson: 'Priya Sharma',
-    mobile: '9456789012',
-    email: 'vaishnaviauto@example.com',
-    billingAddress: 'Gomti Nagar, Lucknow',
-    billingAddress2: 'Extension Area',
+    contactPerson: 'David Wilson',
+    mobile: '1234567890',
+    email: 'contact@zetaauto.com',
+    billingAddress: '987 Business Park',
+    billingAddress2: 'Tech Zone',
     cityState: 'Lucknow, Uttar Pradesh',
-    pan: 'CJGPP9393G',
+    pan: 'DEFGH1234I',
     bankDetails: 'Kotak Bank - 99887766554433',
-    username: '9456789012',
+    username: '1234567890',
     activatedOn: '2025-06-25 16:50:05',
   },
 ]
@@ -255,8 +255,8 @@ function ViewOrganizationAlert({ isOpen, onClose, organization, onDelete }) {
 
         {/* Actions */}
         <div className="flex items-center justify-between border-t border-zinc-200 dark:border-zinc-700 pt-4">
-          <Button 
-            color="red" 
+          <Button
+            color="red"
             onClick={() => {
               if (window.confirm(`Are you sure you want to deactivate ${organization.name}?`)) {
                 onDelete(organization.id)
@@ -386,9 +386,8 @@ export default function OrganizationProfilesPage() {
             currentOrganizations.map((org, index) => (
               <div
                 key={org.id}
-                className={`flex items-center py-[1.1rem] border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${
-                  index === currentOrganizations.length - 1 ? 'border-b-0' : ''
-                }`}
+                className={`flex items-center py-[1.1rem] border-b border-zinc-950/5 dark:border-white/5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors ${index === currentOrganizations.length - 1 ? 'border-b-0' : ''
+                  }`}
               >
                 <div className="w-[30%] pl-6">
                   <div className="text-sm font-medium text-zinc-950 dark:text-white">{org.name}</div>
@@ -403,8 +402,8 @@ export default function OrganizationProfilesPage() {
                 <div className="w-[160px] px-4 flex items-center justify-center">
                   <Actions
                     onView={() => handleView(org)}
-                    onEdit={() => {}}
-                    onDelete={() => {}}
+                    onEdit={() => { }}
+                    onDelete={() => { }}
                     hideEdit
                     hideDelete
                   />

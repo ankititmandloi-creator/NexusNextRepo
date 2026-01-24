@@ -28,41 +28,41 @@ const initialDistributors: Distributor[] = [
   {
     id: 1,
     distributorCode: 'DIST001',
-    distributorName: 'ABC Distributors Pvt Ltd',
-    gstinNumber: '27AABCU9603R1ZM',
+    distributorName: 'Alpha Distributors',
+    gstinNumber: '00AAAAA0000A1Z5',
     customerId: 'CUST001',
     ownerFirstName: 'Rajesh',
     ownerLastName: 'Kumar',
     customerCode: 'CC001',
     status: 'Active',
-    mobileNumber: '9876543210',
-    address: '123, Main Street, Mumbai, Maharashtra - 400001',
+    mobileNumber: '1234567890',
+    address: '123, Industrial Area, City Name, State - 100001',
   },
   {
     id: 2,
     distributorCode: 'DIST002',
-    distributorName: 'XYZ Trading Company',
-    gstinNumber: '29AADCB2230M1ZP',
+    distributorName: 'Beta Trading Co',
+    gstinNumber: '00BBBBB0000B1Z5',
     customerId: 'CUST002',
     ownerFirstName: 'Priya',
     ownerLastName: 'Sharma',
     customerCode: 'CC002',
     status: 'Active',
-    mobileNumber: '9123456789',
-    address: '456, MG Road, Bangalore, Karnataka - 560001',
+    mobileNumber: '1234567890',
+    address: '456, Commerce Zone, City Name, State - 100002',
   },
   {
     id: 3,
     distributorCode: 'DIST003',
-    distributorName: 'Global Wholesale Mart',
-    gstinNumber: '07AAGCG4569D1ZN',
+    distributorName: 'Gamma Wholesale',
+    gstinNumber: '00CCCCC0000C1Z5',
     customerId: 'CUST003',
     ownerFirstName: 'Amit',
     ownerLastName: 'Patel',
     customerCode: 'CC003',
     status: 'Inactive',
-    mobileNumber: '9988776655',
-    address: '789, Sector 15, Delhi - 110001',
+    mobileNumber: '1234567890',
+    address: '789, Market Yard, City Name, State - 100003',
   },
 ]
 
@@ -155,8 +155,8 @@ export default function DistributorPage() {
                   <div className="w-[100px] text-sm">
                     <span
                       className={`inline-flex items-center px-2 py-1 rounded text-xs font-medium ${distributor.status === 'Active'
-                          ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
-                          : 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'
+                        ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
+                        : 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'
                         }`}
                     >
                       {distributor.status}

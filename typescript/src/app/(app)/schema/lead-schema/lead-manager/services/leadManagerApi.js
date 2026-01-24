@@ -85,7 +85,7 @@ export const initialLeads = [
     leadStatus: 'New',
     leadScope: 'Medium',
     leadEstimate: 250000,
-    leadAddress: '123 Main Street, Mumbai, Maharashtra',
+    leadAddress: '123 Main Street, City Name, State',
     estimatedDeliveryDate: '15/03/2025',
     attachment: null,
     leadPartnerAssigned: ['Partner A', 'Partner B'],
@@ -93,9 +93,9 @@ export const initialLeads = [
     contacts: [
       {
         id: 'C001',
-        personName: 'Rajesh Kumar',
-        mobileNumber: '+91 9876543210',
-        emailAddress: 'rajesh@example.com',
+        personName: 'Ravi Kumar',
+        mobileNumber: '1234567890',
+        emailAddress: 'ravi@example.com',
         designation: 'Owner',
         contactType: 'Retailer',
       },
@@ -113,7 +113,7 @@ export const initialLeads = [
     leadStatus: 'Contacted',
     leadScope: 'Large',
     leadEstimate: 500000,
-    leadAddress: '456 Business Park, Delhi, Delhi',
+    leadAddress: '456 Business Park, City Name, State',
     estimatedDeliveryDate: '30/04/2025',
     attachment: null,
     leadPartnerAssigned: ['Partner C'],
@@ -121,8 +121,8 @@ export const initialLeads = [
     contacts: [
       {
         id: 'C002',
-        personName: 'Amit Sharma',
-        mobileNumber: '+91 9876543211',
+        personName: 'Amit Shah',
+        mobileNumber: '1234567890',
         emailAddress: 'amit@example.com',
         designation: 'Project Manager',
         contactType: 'Distributor',
@@ -141,7 +141,7 @@ export const initialLeads = [
     leadStatus: 'Qualified',
     leadScope: 'Small',
     leadEstimate: 75000,
-    leadAddress: '789 Park Avenue, Bangalore, Karnataka',
+    leadAddress: '789 Park Avenue, City Name, State',
     estimatedDeliveryDate: '15/02/2025',
     attachment: null,
     leadPartnerAssigned: ['Partner D'],
@@ -149,8 +149,8 @@ export const initialLeads = [
     contacts: [
       {
         id: 'C003',
-        personName: 'Priya Singh',
-        mobileNumber: '+91 9876543212',
+        personName: 'Priya Verma',
+        mobileNumber: '1234567890',
         emailAddress: 'priya@example.com',
         designation: 'Owner',
         contactType: 'Retailer',

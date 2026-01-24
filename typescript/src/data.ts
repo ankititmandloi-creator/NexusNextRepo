@@ -29,7 +29,7 @@ export async function getOrders() {
       customer: {
         name: 'Leslie Alexander',
         email: 'leslie.alexander@example.com',
-        address: '123 Main St. Toronto, ON',
+        address: '123 Main St. City Name, State',
         country: 'Canada',
         countryFlagUrl: '/flags/ca.svg',
       },
@@ -56,7 +56,7 @@ export async function getOrders() {
       customer: {
         name: 'Michael Foster',
         email: 'michael.foster@example.com',
-        address: '357 Bridge St. New York, NY',
+        address: '456 Main St. City Name, State',
         country: 'USA',
         countryFlagUrl: '/flags/us.svg',
       },
@@ -83,7 +83,7 @@ export async function getOrders() {
       customer: {
         name: 'Dries Vincent',
         email: 'dries.vincent@example.com',
-        address: '456 Elm St. Vancouver, BC',
+        address: '789 Main St. City Name, State',
         country: 'Canada',
         countryFlagUrl: '/flags/ca.svg',
       },
@@ -110,7 +110,7 @@ export async function getOrders() {
       customer: {
         name: 'Lindsay Walton',
         email: 'lindsay.walton@example.com',
-        address: '789 Oak St. Montreal, QC',
+        address: '101 Main St. City Name, State',
         country: 'Canada',
         countryFlagUrl: '/flags/ca.svg',
       },
@@ -137,7 +137,7 @@ export async function getOrders() {
       customer: {
         name: 'Courtney Henry',
         email: 'courtney.henry@example.com',
-        address: '321 Pine St. Calgary, AB',
+        address: '202 Main St. City Name, State',
         country: 'Canada',
         countryFlagUrl: '/flags/ca.svg',
       },
@@ -164,7 +164,7 @@ export async function getOrders() {
       customer: {
         name: 'Tom Cook',
         email: 'tom.cook@example.com',
-        address: '741 Lake St. Miami, FL',
+        address: '303 Main St. City Name, State',
         country: 'USA',
         countryFlagUrl: '/flags/us.svg',
       },
@@ -191,7 +191,7 @@ export async function getOrders() {
       customer: {
         name: 'Whitney Francis',
         email: 'whitney.francis@example.com',
-        address: '654 Maple St. Ottawa, ON',
+        address: '404 Main St. City Name, State',
         country: 'Canada',
         countryFlagUrl: '/flags/ca.svg',
       },
@@ -218,7 +218,7 @@ export async function getOrders() {
       customer: {
         name: 'Leonard Krasner',
         email: 'leonard.krasner@example.com',
-        address: '987 Birch St. Winnipeg, MB',
+        address: '505 Main St. City Name, State',
         country: 'Canada',
         countryFlagUrl: '/flags/ca.svg',
       },
@@ -245,7 +245,7 @@ export async function getOrders() {
       customer: {
         name: 'Floyd Miles',
         email: 'floyd.miles@example.com',
-        address: '147 Cedar St. Quebec City, QC',
+        address: '606 Main St. City Name, State',
         country: 'Canada',
         countryFlagUrl: '/flags/ca.svg',
       },
@@ -272,7 +272,7 @@ export async function getOrders() {
       customer: {
         name: 'Emily Selman',
         email: 'emily.selman@example.com',
-        address: '258 Willow St. Halifax, NS',
+        address: '707 Main St. City Name, State',
         country: 'Canada',
         countryFlagUrl: '/flags/ca.svg',
       },
@@ -299,7 +299,7 @@ export async function getOrders() {
       customer: {
         name: 'Kristin Watson',
         email: 'kristin.watson@example.com',
-        address: '369 Spruce St. Edmonton, AB',
+        address: '808 Main St. City Name, State',
         country: 'Canada',
         countryFlagUrl: '/flags/ca.svg',
       },
@@ -326,7 +326,7 @@ export async function getOrders() {
       customer: {
         name: 'Emma Dorsey',
         email: 'emma.dorsey@example.com',
-        address: '159 Park St. Chicago, IL',
+        address: '909 Main St. City Name, State',
         country: 'USA',
         countryFlagUrl: '/flags/us.svg',
       },
@@ -353,7 +353,7 @@ export async function getOrders() {
       customer: {
         name: 'Alicia Bell',
         email: 'alicia.bell@example.com',
-        address: '741 Laurel St. Regina, SK',
+        address: '010 Main St. City Name, State',
         country: 'Canada',
         countryFlagUrl: '/flags/ca.svg',
       },
@@ -380,7 +380,7 @@ export async function getOrders() {
       customer: {
         name: 'Jenny Wilson',
         email: 'jenny.wilson@example.com',
-        address: '852 Ash St. Saskatoon, SK',
+        address: '111 Main St. City Name, State',
         country: 'Canada',
         countryFlagUrl: '/flags/ca.svg',
       },
@@ -407,7 +407,7 @@ export async function getOrders() {
       customer: {
         name: 'Anna Roberts',
         email: 'anna.roberts@example.com',
-        address: '852 Hill St. Houston, TX',
+        address: '222 Main St. City Name, State',
         country: 'USA',
         countryFlagUrl: '/flags/us.svg',
       },
@@ -434,7 +434,7 @@ export async function getOrders() {
       customer: {
         name: 'Benjamin Russel',
         email: 'benjamin.russel@example.com',
-        address: '963 Cherry St. Victoria, BC',
+        address: '333 Main St. City Name, State',
         country: 'Canada',
         countryFlagUrl: '/flags/ca.svg',
       },
@@ -461,7 +461,7 @@ export async function getOrders() {
       customer: {
         name: 'Jeffrey Webb',
         email: 'jeffrey.webb@example.com',
-        address: '654 Ocean St. Hamilton, ON',
+        address: '444 Main St. City Name, State',
         country: 'Canada',
         countryFlagUrl: '/flags/ca.svg',
       },
@@ -488,7 +488,7 @@ export async function getOrders() {
       customer: {
         name: 'Kathryn Murphy',
         email: 'kathryn.murphy@example.com',
-        address: '357 River St. London, ON',
+        address: '555 Main St. City Name, State',
         country: 'Canada',
         countryFlagUrl: '/flags/ca.svg',
       },
@@ -515,7 +515,7 @@ export async function getOrders() {
       customer: {
         name: 'Lawrence Hunter',
         email: 'lawrence.hunter@example.com',
-        address: '159 Lake St. Mississauga, ON',
+        address: '666 Main St. City Name, State',
         country: 'Canada',
         countryFlagUrl: '/flags/ca.svg',
       },
@@ -542,7 +542,7 @@ export async function getOrders() {
       customer: {
         name: 'Yvette Armstrong',
         email: 'yvette.armstrong@example.com',
-        address: '852 Forest St. Markham, ON',
+        address: '777 Main St. City Name, State',
         country: 'Canada',
         countryFlagUrl: '/flags/ca.svg',
       },
@@ -569,7 +569,7 @@ export async function getOrders() {
       customer: {
         name: 'Angela Fisher',
         email: 'angela.fisher@example.com',
-        address: '741 Hill St. Brampton, ON',
+        address: '888 Main St. City Name, State',
         country: 'Canada',
         countryFlagUrl: '/flags/ca.svg',
       },
@@ -596,7 +596,7 @@ export async function getOrders() {
       customer: {
         name: 'Blake Reid',
         email: 'blake.reid@example.com',
-        address: '369 Valley St. Oshawa, ON',
+        address: '999 Main St. City Name, State',
         country: 'Canada',
         countryFlagUrl: '/flags/ca.svg',
       },
@@ -623,7 +623,7 @@ export async function getOrders() {
       customer: {
         name: 'Hector Gibbons',
         email: 'hector.gibbons@example.com',
-        address: '258 Ridge St. Richmond Hill, ON',
+        address: '111 Main St. City Name, State',
         country: 'Canada',
         countryFlagUrl: '/flags/ca.svg',
       },
@@ -650,7 +650,7 @@ export async function getOrders() {
       customer: {
         name: 'Fabricio Mendes',
         email: 'fabricio.mendes@example.com',
-        address: '147 Park St. Vaughan, ON',
+        address: '222 Main St. City Name, State',
         country: 'Canada',
         countryFlagUrl: '/flags/ca.svg',
       },
@@ -677,7 +677,7 @@ export async function getOrders() {
       customer: {
         name: 'Jillian Steward',
         email: 'jillian.steward@example.com',
-        address: '987 Grove St. Windsor, ON',
+        address: '333 Main St. City Name, State',
         country: 'Canada',
         countryFlagUrl: '/flags/ca.svg',
       },
@@ -704,7 +704,7 @@ export async function getOrders() {
       customer: {
         name: 'Chelsea Hagon',
         email: 'chelsea.hagon@example.com',
-        address: '654 Court St. Los Angeles, CA',
+        address: '444 Main St. City Name, State',
         country: 'USA',
         countryFlagUrl: '/flags/us.svg',
       },

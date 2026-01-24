@@ -33,14 +33,14 @@ const initialEmployees = [
 
 // Sample customer data for dropdown
 const initialCustomers = [
-  { id: 1, name: 'ABC Corporation', mobile: '+91-9876543210' },
-  { id: 2, name: 'XYZ Enterprises', mobile: '+91-9876543211' },
-  { id: 3, name: 'Tech Solutions Ltd', mobile: '+91-9876543212' },
-  { id: 4, name: 'Global Trading Co', mobile: '+91-9876543213' },
-  { id: 5, name: 'Smart Retail Store', mobile: '+91-9876543214' },
-  { id: 6, name: 'Metro Wholesale', mobile: '+91-9876543215' },
-  { id: 7, name: 'Prime Distributors', mobile: '+91-9876543216' },
-  { id: 8, name: 'Elite Business Hub', mobile: '+91-9876543217' },
+  { id: 1, name: 'Alpha Corp', mobile: '1234567890' },
+  { id: 2, name: 'Beta Enterprises', mobile: '1234567890' },
+  { id: 3, name: 'Tech Solutions Ltd', mobile: '1234567890' },
+  { id: 4, name: 'Global Trading Co', mobile: '1234567890' },
+  { id: 5, name: 'Smart Retail Store', mobile: '1234567890' },
+  { id: 6, name: 'Metro Wholesale', mobile: '1234567890' },
+  { id: 7, name: 'Prime Distributors', mobile: '1234567890' },
+  { id: 8, name: 'Elite Business Hub', mobile: '1234567890' },
 ]
 
 // Sample visit detail data

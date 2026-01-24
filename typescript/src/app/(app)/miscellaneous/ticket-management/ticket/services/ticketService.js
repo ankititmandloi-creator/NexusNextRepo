@@ -9,7 +9,7 @@ export const initialTickets = [
     assignedTo: 'Naresh Vilas Chaudhari',
     createdDate: '2024-12-15',
     customerName: 'Rahul Verma',
-    contactNumber: '+91 9876543210',
+    contactNumber: '1234567890',
   },
   {
     id: 2,
@@ -21,7 +21,7 @@ export const initialTickets = [
     assignedTo: 'Naresh Vilas Chaudhari',
     createdDate: '2024-12-14',
     customerName: 'Amit Sharma',
-    contactNumber: '+91 9876543211',
+    contactNumber: '1234567890',
   },
   {
     id: 3,
@@ -33,7 +33,7 @@ export const initialTickets = [
     assignedTo: 'Shivam Pandey',
     createdDate: '2024-12-13',
     customerName: 'Priya Singh',
-    contactNumber: '+91 9876543212',
+    contactNumber: '1234567890',
   },
 ]
 

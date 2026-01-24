@@ -35,14 +35,14 @@ const initialInvoices: InvoiceTransaction[] = [
   {
     id: 1,
     distributorCode: 'DIST001',
-    distributorName: 'ABC Distributors Pvt Ltd',
-    distributorGstin: '27AABCU9603R1ZM',
-    parentCustomer: 'ABC Distributors',
+    distributorName: 'Alpha Distributors',
+    distributorGstin: '00AAAAA0000A1Z5',
+    parentCustomer: 'Alpha Distributors',
     retailerCode: 'RET001',
-    retailerName: 'Prime Electronics Store',
-    retailerGstin: '27AABCR1234P1Z5',
-    childCustomer: 'Prime Electronics',
-    childGstinNumber: '27AABCR1234P1Z5',
+    retailerName: 'Prime Retail',
+    retailerGstin: '00BBBBB0000B1Z5',
+    childCustomer: 'Prime Retail',
+    childGstinNumber: '00BBBBB0000B1Z5',
     invoiceDate: '2024-01-15',
     invoiceNumber: 'INV-2024-001',
     batchNumber: 'BATCH-001',
@@ -53,14 +53,14 @@ const initialInvoices: InvoiceTransaction[] = [
   {
     id: 2,
     distributorCode: 'DIST002',
-    distributorName: 'XYZ Trading Company',
-    distributorGstin: '29AADCB2230M1ZP',
-    parentCustomer: 'XYZ Trading',
+    distributorName: 'Beta Trading',
+    distributorGstin: '00CCCCC0000C1Z5',
+    parentCustomer: 'Beta Trading',
     retailerCode: 'RET002',
-    retailerName: 'Tech Solutions Retail',
-    retailerGstin: '29AADCR5678Q2Z6',
-    childCustomer: 'Tech Solutions',
-    childGstinNumber: '29AADCR5678Q2Z6',
+    retailerName: 'Tech Hub',
+    retailerGstin: '00DDDDD0000D1Z5',
+    childCustomer: 'Tech Hub',
+    childGstinNumber: '00DDDDD0000D1Z5',
     invoiceDate: '2024-01-16',
     invoiceNumber: 'INV-2024-002',
     batchNumber: 'BATCH-002',
@@ -71,14 +71,14 @@ const initialInvoices: InvoiceTransaction[] = [
   {
     id: 3,
     distributorCode: 'DIST001',
-    distributorName: 'ABC Distributors Pvt Ltd',
-    distributorGstin: '27AABCU9603R1ZM',
-    parentCustomer: 'ABC Distributors',
+    distributorName: 'Alpha Distributors',
+    distributorGstin: '00AAAAA0000A1Z5',
+    parentCustomer: 'Alpha Distributors',
     retailerCode: 'RET003',
-    retailerName: 'Smart Gadgets Hub',
-    retailerGstin: '07AAGCR9012R3Z7',
+    retailerName: 'Smart Gadgets',
+    retailerGstin: '00EEEEE0000E1Z5',
     childCustomer: 'Smart Gadgets',
-    childGstinNumber: '07AAGCR9012R3Z7',
+    childGstinNumber: '00EEEEE0000E1Z5',
     invoiceDate: '2024-01-17',
     invoiceNumber: 'INV-2024-003',
     batchNumber: 'BATCH-003',
@@ -89,14 +89,14 @@ const initialInvoices: InvoiceTransaction[] = [
   {
     id: 4,
     distributorCode: 'DIST003',
-    distributorName: 'Global Wholesale Mart',
-    distributorGstin: '07AAGCG4569D1ZN',
-    parentCustomer: 'Global Wholesale',
+    distributorName: 'Gamma Wholesale',
+    distributorGstin: '00FFFFF0000F1Z5',
+    parentCustomer: 'Gamma Wholesale',
     retailerCode: 'RET004',
-    retailerName: 'Digital World Store',
-    retailerGstin: '33AAECR3456S4Z8',
+    retailerName: 'Digital World',
+    retailerGstin: '00GGGGG0000G1Z5',
     childCustomer: 'Digital World',
-    childGstinNumber: '33AAECR3456S4Z8',
+    childGstinNumber: '00GGGGG0000G1Z5',
     invoiceDate: '2024-01-18',
     invoiceNumber: 'INV-2024-004',
     batchNumber: 'BATCH-004',
@@ -233,10 +233,10 @@ export default function InvoiceTransactionPage() {
                   <div className="w-[110px] text-sm">
                     <span
                       className={`inline-flex items-center px-2 py-1 rounded text-xs font-medium ${invoice.status === 'Synced'
-                          ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
-                          : invoice.status === 'Pending'
-                            ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400'
-                            : 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'
+                        ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
+                        : invoice.status === 'Pending'
+                          ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400'
+                          : 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'
                         }`}
                     >
                       {invoice.status}
