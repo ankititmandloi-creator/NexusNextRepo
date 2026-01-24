@@ -8,7 +8,7 @@ export const availableSellers = [
 
 export const availableBuyers = [
   { id: 1, name: 'Ahujamotorparts', code: 'AMP001' },
-  { id: 2, name: 'Imast Operations Private Limited', code: 'IOPL001' },
+  { id: 2, name: 'NexusNext Operations Private Limited', code: 'IOPL001' },
   { id: 3, name: 'Ghi', code: 'GHI001' },
   { id: 4, name: 'Tarun Test1', code: 'TT001' },
   { id: 5, name: 'Test Retailer', code: 'TR001' },
@@ -54,7 +54,7 @@ export const initialOrders = [
     orderNumber: 'S10000002',
     orderSeller: 'Test Account Distributor',
     sellerCustomerCode: '',
-    orderBuyer: 'Imast Operations Private Limited',
+    orderBuyer: 'NexusNext Operations Private Limited',
     buyerCustomerCode: '',
     orderQuantity: 1,
     orderValue: '1719.00',

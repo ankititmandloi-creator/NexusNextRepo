@@ -20,9 +20,9 @@ export const statusOptions = [
 export const sampleCustomers = [
   {
     id: '1',
-    firmName: 'Imast Operations Private Limited',
+    firmName: 'NexusNext Operations Private Limited',
     mobile: '+91 9876543210',
-    email: 'imast@example.com',
+    email: 'abc@gmail.com',
     ownerFirstName: 'Rajesh',
     ownerLastName: 'Kumar',
   },
@@ -54,7 +54,7 @@ export const initialCreditNotes = [
     ownerFirstName: 'Rajesh',
     ownerLastName: 'Kumar',
     customerMobile: '+91 9876543210',
-    firmName: 'Imast Operations Private Limited',
+    firmName: 'NexusNext Operations Private Limited',
     points: 50,
     narration: 'Point adjustment for invoice discrepancy',
     status: 'Approved',
