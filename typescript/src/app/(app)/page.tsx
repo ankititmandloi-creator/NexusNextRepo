@@ -10,8 +10,9 @@ import { EmployeeSelector } from '@/components/employee-selector'
 import { Leaderboard } from '@/components/leaderboard'
 import { BanknotesIcon, UserGroupIcon, ShoppingBagIcon, TicketIcon, ClipboardDocumentCheckIcon, StarIcon, GiftIcon, UserPlusIcon } from '@heroicons/react/24/outline'
 
-export default async function Home({ searchParams }: { searchParams: { [key: string]: string | string[] | undefined } }) {
-  const employeeId = typeof searchParams.employeeId === 'string' ? searchParams.employeeId : undefined
+export default async function Home({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
+  const resolvedSearchParams = await searchParams
+  const employeeId = typeof resolvedSearchParams.employeeId === 'string' ? resolvedSearchParams.employeeId : undefined
   const orders = await getRecentOrders()
   const {
     isEmployeeView,
@@ -122,8 +123,8 @@ export default async function Home({ searchParams }: { searchParams: { [key: str
                       <div className="relative flex space-x-3">
                         <div>
                           <span className={`h-8 w-8 rounded-full flex items-center justify-center ring-8 ring-white dark:ring-zinc-900 ${activity.type === 'order' ? 'bg-blue-500' :
-                              activity.type === 'visit' ? 'bg-violet-500' :
-                                activity.type === 'expense' ? 'bg-amber-500' : 'bg-gray-500'
+                            activity.type === 'visit' ? 'bg-violet-500' :
+                              activity.type === 'expense' ? 'bg-amber-500' : 'bg-gray-500'
                             }`}>
                             {activity.type === 'order' && <ShoppingBagIcon className="h-5 w-5 text-white" />}
                             {activity.type === 'visit' && <UserGroupIcon className="h-5 w-5 text-white" />}

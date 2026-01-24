@@ -57,18 +57,18 @@ function DeleteIcon({ className }) {
 // ============================================================================
 
 const initialEmployees = [
-  { id: 1, code: 'EMP001', name: 'A KARTHIKEYAN', designation: 'Dsr', mobileNumber: '9750166666', email: 'jbhaimse@loyaltymast.in', reportingManager: '', regions: ['South'], roles: ['Dsr'], status: 'Deactive', alternateNumber: '', address: '', expensePolicy: '', baseLocation: '', profilePictureName: '' },
-  { id: 2, code: 'EMP002', name: 'A RAVI', designation: 'Dsr', mobileNumber: '9842706499', email: 'icotulb@loyaltymast.in', reportingManager: 'Shivaprakasam mohan', regions: ['South'], roles: ['Dsr'], status: 'Active', alternateNumber: '', address: '', expensePolicy: '', baseLocation: '', profilePictureName: '' },
-  { id: 3, code: 'EMP003', name: 'AAKASH MISHRA', designation: 'Area head', mobileNumber: '8980225238', email: 'yhruccie@loyaltymast.in', reportingManager: 'Anhad sethi', regions: ['Central'], roles: ['Area head'], status: 'Active', alternateNumber: '', address: '', expensePolicy: '', baseLocation: '', profilePictureName: '' },
-  { id: 4, code: 'EMP004', name: 'AAKUMPAN', designation: 'Dsr', mobileNumber: '7814166332', email: 'sabharwalaakumpan@gmail.com', reportingManager: 'Harvinder singh', regions: ['North'], roles: ['Dsr'], status: 'Active', alternateNumber: '', address: '', expensePolicy: '', baseLocation: '', profilePictureName: '' },
-  { id: 5, code: 'EMP005', name: 'ABDUL', designation: 'Area head', mobileNumber: '9901737390', email: 'abdul.a@lumanauto.net', reportingManager: 'Nagaraja naik', regions: ['North'], roles: ['Area head'], status: 'Active', alternateNumber: '', address: '', expensePolicy: '', baseLocation: '', profilePictureName: '' },
-  { id: 6, code: 'EMP006', name: 'ABHAY MISHRA', designation: 'Lme/rme/srme', mobileNumber: '8922893761', email: 'abhaymishra@gmail.com', reportingManager: '', regions: ['Central'], roles: ['Dsr'], status: 'Deactive', alternateNumber: '', address: '', expensePolicy: '', baseLocation: '', profilePictureName: '' },
-  { id: 7, code: 'EMP007', name: 'ABHIJIT DAREKAR', designation: 'Area head', mobileNumber: '7666875143', email: 'darekar17abhijeet@gmail.com', reportingManager: '', regions: ['West'], roles: ['Area head'], status: 'Deactive', alternateNumber: '', address: '', expensePolicy: '', baseLocation: '', profilePictureName: '' },
-  { id: 8, code: 'EMP008', name: 'ABHIJIT LAXMAN SANGLE', designation: 'Dsr', mobileNumber: '8698691895', email: 'egwpwsnm@loyaltymast.in', reportingManager: 'Suhas kankarej', regions: ['West'], roles: ['Dsr'], status: 'Active', alternateNumber: '', address: '', expensePolicy: '', baseLocation: '', profilePictureName: '' },
-  { id: 9, code: 'EMP009', name: 'ABHINAV NAMPALLI', designation: 'Area head', mobileNumber: '9963630059', email: 'abhinavn@lumanauto.net', reportingManager: '', regions: ['South'], roles: ['Area head'], status: 'Deactive', alternateNumber: '', address: '', expensePolicy: '', baseLocation: '', profilePictureName: '' },
-  { id: 10, code: 'EMP010', name: 'ABHISHEK JAISWAL', designation: 'Lme/rme/srme', mobileNumber: '9926084478', email: 'abhishek.jaiswal0704@gmail.com', reportingManager: '', regions: ['Central'], roles: ['Dsr'], status: 'Deactive', alternateNumber: '', address: '', expensePolicy: '', baseLocation: '', profilePictureName: '' },
-  { id: 11, code: 'EMP011', name: 'ABHISHEK MISHRA', designation: 'Area head', mobileNumber: '7000782192', email: 'abhishek.mishra@lumanauto.net', reportingManager: 'Vijay sharma', regions: ['Central'], roles: ['Area head'], status: 'Active', alternateNumber: '', address: '', expensePolicy: '', baseLocation: '', profilePictureName: '' },
-  { id: 12, code: 'EMP012', name: 'ABHISHEK PANDEY', designation: 'Lme/rme/srme', mobileNumber: '9450557820', email: 'abhidev3282.ap@gmail.com', reportingManager: '', regions: ['North'], roles: ['Dsr'], status: 'Deactive', alternateNumber: '', address: '', expensePolicy: '', baseLocation: '', profilePictureName: '' },
+  { id: 1, code: 'EMP001', name: 'John Doe', designation: 'Dsr', mobileNumber: '1234567890', email: 'abc@gmail.com', reportingManager: '', regions: ['South'], roles: ['Dsr'], status: 'Deactive', alternateNumber: '', address: '', expensePolicy: '', baseLocation: '', profilePictureName: '' },
+  { id: 2, code: 'EMP002', name: 'Jane Smith', designation: 'Dsr', mobileNumber: '1234567890', email: 'abc@gmail.com', reportingManager: 'Manager One', regions: ['South'], roles: ['Dsr'], status: 'Active', alternateNumber: '', address: '', expensePolicy: '', baseLocation: '', profilePictureName: '' },
+  { id: 3, code: 'EMP003', name: 'Robert Johnson', designation: 'Area head', mobileNumber: '1234567890', email: 'abc@gmail.com', reportingManager: 'Manager Two', regions: ['Central'], roles: ['Area head'], status: 'Active', alternateNumber: '', address: '', expensePolicy: '', baseLocation: '', profilePictureName: '' },
+  { id: 4, code: 'EMP004', name: 'Michael Brown', designation: 'Dsr', mobileNumber: '1234567890', email: 'abc@gmail.com', reportingManager: 'Manager Three', regions: ['North'], roles: ['Dsr'], status: 'Active', alternateNumber: '', address: '', expensePolicy: '', baseLocation: '', profilePictureName: '' },
+  { id: 5, code: 'EMP005', name: 'William Davis', designation: 'Area head', mobileNumber: '1234567890', email: 'abc@gmail.com', reportingManager: 'Manager Four', regions: ['North'], roles: ['Area head'], status: 'Active', alternateNumber: '', address: '', expensePolicy: '', baseLocation: '', profilePictureName: '' },
+  { id: 6, code: 'EMP006', name: 'David Wilson', designation: 'Lme/rme/srme', mobileNumber: '1234567890', email: 'abc@gmail.com', reportingManager: '', regions: ['Central'], roles: ['Dsr'], status: 'Deactive', alternateNumber: '', address: '', expensePolicy: '', baseLocation: '', profilePictureName: '' },
+  { id: 7, code: 'EMP007', name: 'Richard Miller', designation: 'Area head', mobileNumber: '1234567890', email: 'abc@gmail.com', reportingManager: '', regions: ['West'], roles: ['Area head'], status: 'Deactive', alternateNumber: '', address: '', expensePolicy: '', baseLocation: '', profilePictureName: '' },
+  { id: 8, code: 'EMP008', name: 'Joseph Moore', designation: 'Dsr', mobileNumber: '1234567890', email: 'abc@gmail.com', reportingManager: 'Manager Five', regions: ['West'], roles: ['Dsr'], status: 'Active', alternateNumber: '', address: '', expensePolicy: '', baseLocation: '', profilePictureName: '' },
+  { id: 9, code: 'EMP009', name: 'Thomas Taylor', designation: 'Area head', mobileNumber: '1234567890', email: 'abc@gmail.com', reportingManager: '', regions: ['South'], roles: ['Area head'], status: 'Deactive', alternateNumber: '', address: '', expensePolicy: '', baseLocation: '', profilePictureName: '' },
+  { id: 10, code: 'EMP010', name: 'Charles Anderson', designation: 'Lme/rme/srme', mobileNumber: '1234567890', email: 'abc@gmail.com', reportingManager: '', regions: ['Central'], roles: ['Dsr'], status: 'Deactive', alternateNumber: '', address: '', expensePolicy: '', baseLocation: '', profilePictureName: '' },
+  { id: 11, code: 'EMP011', name: 'Christopher Thomas', designation: 'Area head', mobileNumber: '1234567890', email: 'abc@gmail.com', reportingManager: 'Manager Six', regions: ['Central'], roles: ['Area head'], status: 'Active', alternateNumber: '', address: '', expensePolicy: '', baseLocation: '', profilePictureName: '' },
+  { id: 12, code: 'EMP012', name: 'Daniel Jackson', designation: 'Lme/rme/srme', mobileNumber: '1234567890', email: 'abc@gmail.com', reportingManager: '', regions: ['North'], roles: ['Dsr'], status: 'Deactive', alternateNumber: '', address: '', expensePolicy: '', baseLocation: '', profilePictureName: '' },
 ]
 
 // ============================================================================
@@ -595,8 +595,8 @@ export default function EmployeeMasterPage() {
                     </div>
                     <div className="w-[90px] px-4 text-center">
                       <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${employee.status === 'Active'
-                          ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
-                          : 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'
+                        ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
+                        : 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'
                         }`}>
                         {employee.status}
                       </span>
@@ -647,8 +647,8 @@ export default function EmployeeMasterPage() {
                   key={page}
                   onClick={() => handlePageChange(page)}
                   className={`px-3 py-1 mx-1 text-sm rounded ${page === currentPage
-                      ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900'
-                      : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                    ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900'
+                    : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                     }`}
                 >
                   {page}
