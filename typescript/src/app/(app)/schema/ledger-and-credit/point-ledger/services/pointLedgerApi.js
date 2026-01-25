@@ -6,7 +6,7 @@ export const initialPointLedgers = [
     id: '139563',
     ledgerDate: '2024-01-29',
     customerId: '1',
-    firmName: 'NexusNext Operations Private Limited',
+    firmName: 'Alpha Operations Pvt Ltd',
     ledgerCategory: 'Invoice',
     earnPoint: 20,
     redeemPoint: 1,
